@@ -5,19 +5,22 @@
 @section('content')
 <div class="space-y-8">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
-        <div>
-            <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                {{ __('Knowledge Base Pakar') }}
-            </h1>
-            <p class="text-xs text-[var(--txt-secondary)] mt-0.5">
-                {{ __('Kelola basis pengetahuan, bukti referensi psikologi, dan materi coping terstruktur yang digunakan sistem.') }}
-            </p>
+    <div class="clay-blue p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <x-clay-3d.feature-icon icon="brain" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 hidden sm:inline-flex" />
+            <div>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                    {{ __('Knowledge Base Pakar') }}
+                </h1>
+                <p class="text-xs text-[var(--txt-secondary)] mt-0.5">
+                    {{ __('Kelola basis pengetahuan, bukti referensi psikologi, dan materi coping terstruktur yang digunakan sistem.') }}
+                </p>
+            </div>
         </div>
     </div>
 
     <!-- Add Knowledge Base Form -->
-    <div class="weisz-card p-6 space-y-4">
+    <div class="clay-card p-6 space-y-4">
         <h2 class="text-sm font-bold text-[var(--txt-primary)]">{{ __('Tambah Entri Knowledge Base Baru') }}</h2>
 
         <form method="POST" action="{{ route('admin.knowledge.store') }}" class="space-y-4">

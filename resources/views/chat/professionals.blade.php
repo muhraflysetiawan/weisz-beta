@@ -19,9 +19,12 @@
         </a>
     </div>
 
-    <div class="clay-card-blue p-4 sm:p-5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-        <p class="font-semibold text-[var(--text-primary)] mb-1">{{ __('Informasi Penting:') }}</p>
-        {{ __('Weisz tidak menyediakan sistem booking langsung, obrolan privat dengan profesional di aplikasi, maupun pembayaran. Data di bawah ini disediakan resmi sebagai rujukan kontak untuk kamu hubungi secara langsung di luar platform Weisz.') }}
+    <div class="clay-blue p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        <x-clay-3d.group-avatars class="w-28 shrink-0 hidden sm:block" />
+        <div>
+            <p class="font-semibold text-[var(--text-primary)] mb-1">{{ __('Informasi Penting:') }}</p>
+            {{ __('Weisz tidak menyediakan sistem booking langsung, obrolan privat dengan profesional di aplikasi, maupun pembayaran. Data di bawah ini disediakan resmi sebagai rujukan kontak untuk kamu hubungi secara langsung di luar platform Weisz.') }}
+        </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -75,8 +78,9 @@
             </div>
         </div>
         @empty
-        <div class="col-span-2 weisz-card p-8 text-center text-xs text-[var(--txt-secondary)]">
-            {{ __('Belum ada data profesional aktif di database saat ini.') }}
+        <div class="col-span-2 clay-card p-8 text-center space-y-3 text-xs text-[var(--txt-secondary)]">
+            <x-clay-3d.empty-cloud class="w-20 h-16 mx-auto" />
+            <p>{{ __('Belum ada data profesional aktif di database saat ini.') }}</p>
         </div>
         @endforelse
     </div>

@@ -33,8 +33,11 @@
         @endif
     </form>
 
-    <div class="clay-card-blue p-4 sm:p-5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-        <strong class="font-semibold text-[var(--text-primary)]">{{ __('Transparansi Weisz:') }}</strong> {{ __('Seluruh data profesional di bawah ini murni sebagai rujukan kontak resmi yang terhubung langsung dengan koridor jalan utama 70 kecamatan (Karawang, Bekasi, Purwakarta) dan tidak melibatkan komisi konsultasi atau pemesanan melalui aplikasi Weisz.') }}
+    <div class="clay-blue p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        <x-clay-3d.group-avatars class="w-28 shrink-0 hidden sm:block" />
+        <div>
+            <strong class="font-semibold text-[var(--text-primary)]">{{ __('Transparansi Weisz:') }}</strong> {{ __('Seluruh data profesional di bawah ini murni sebagai rujukan kontak resmi yang terhubung langsung dengan koridor jalan utama 70 kecamatan (Karawang, Bekasi, Purwakarta) dan tidak melibatkan komisi konsultasi atau pemesanan melalui aplikasi Weisz.') }}
+        </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -111,8 +114,9 @@
             </div>
         </div>
         @empty
-        <div class="col-span-3 weisz-card p-12 text-center text-xs text-[var(--txt-secondary)]">
-            {{ __('Tidak ditemukan data profesional yang sesuai kriteria pencarian.') }}
+        <div class="col-span-3 clay-card p-12 text-center space-y-3 text-xs text-[var(--txt-secondary)]">
+            <x-clay-3d.empty-cloud class="w-24 h-20 mx-auto" />
+            <p>{{ __('Tidak ditemukan data profesional yang sesuai kriteria pencarian.') }}</p>
         </div>
         @endforelse
     </div>

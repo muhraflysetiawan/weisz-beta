@@ -4,14 +4,17 @@
 
 @section('content')
 <div class="space-y-8">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-clay)] pb-4">
-        <div>
-            <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                {{ __('Monitoring Percakapan & Keselamatan') }}
-            </h1>
-            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
-                {{ __('Pengawasan sesi aktif, sinyal yang terdeteksi oleh expert system, dan log penanganan sinyal krisis.') }}
-            </p>
+    <div class="clay-blue p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <x-clay-3d.feature-icon icon="shield" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 hidden sm:inline-flex" />
+            <div>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                    {{ __('Monitoring Percakapan & Keselamatan') }}
+                </h1>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+                    {{ __('Pengawasan sesi aktif, sinyal yang terdeteksi oleh expert system, dan log penanganan sinyal krisis.') }}
+                </p>
+            </div>
         </div>
 
         <div class="flex items-center gap-2 text-xs">

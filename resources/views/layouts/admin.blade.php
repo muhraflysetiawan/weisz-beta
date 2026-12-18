@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/weisz-logo.png') }}">
     <title>@yield('title', __('Dashboard')) | Weisz Admin</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,13 +21,17 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col md:flex-row bg-[var(--bg-page)] relative">
-    <aside class="w-full md:w-64 bg-[var(--bg-subtle)] border-b md:border-b-0 md:border-r border-[var(--border)] shrink-0 flex flex-col relative z-10">
+<body class="min-h-screen flex flex-col md:flex-row clay-mesh-bg overflow-x-hidden relative">
+    <!-- Ambient Blur Orbs -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-sky-200/35 dark:bg-sky-900/20 blur-3xl"></div>
+        <div class="absolute bottom-[-8%] right-[-6%] w-80 h-80 rounded-full bg-blue-200/30 dark:bg-sky-950/30 blur-3xl"></div>
+    </div>
+
+    <aside class="w-full md:w-64 bg-[var(--bg-subtle)]/90 backdrop-blur-md border-b md:border-b-0 md:border-r border-[var(--border)] shrink-0 flex flex-col relative z-10">
         <div class="h-16 px-4 sm:px-5 flex items-center justify-between border-b border-[var(--border)] gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-[12px] bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] shadow-[var(--clay-btn-primary)] flex items-center justify-center font-bold text-base shrink-0">
-                    W
-                </div>
+                <img src="{{ asset('images/weisz-logo.png') }}" alt="Weisz" class="w-9 h-9 rounded-[12px] object-contain bg-white/95 p-1 shadow-[var(--clay-rest)] border border-[var(--border-clay)] shrink-0">
                 <div class="flex flex-col min-w-0">
                     <p class="font-bold text-base tracking-tight text-[var(--text-primary)] truncate">Weisz Admin</p>
                     <p class="text-[11px] text-[var(--text-muted)] font-medium truncate">{{ __('Expert Rules') }}</p>
@@ -34,6 +39,11 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
+                <button id="adminMobileNavToggle" type="button" aria-expanded="false" aria-label="Menu Admin" class="md:hidden w-8 h-8 rounded-xl border border-[var(--border-clay)] bg-[var(--surface-clay)] flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--surface-clay-hover)] transition cursor-pointer">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
                 <div class="relative" id="adminLangDropdownContainer">
                     <button id="adminLangDropdownBtn" type="button" aria-label="{{ __('Bahasa') }}" class="h-8 sm:h-9 px-2.5 rounded-xl border border-[var(--border-clay)] bg-[var(--surface-clay)] shadow-[var(--clay-rest)] flex items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-clay-hover)] transition cursor-pointer">
                         <p class="uppercase text-[11px]">{{ app()->getLocale() }}</p>
@@ -67,7 +77,8 @@
             </div>
         </div>
 
-        <nav class="p-4 space-y-1.5 flex-1">
+        <div id="adminNavDrawer" class="hidden md:flex md:flex-col md:flex-1">
+        <nav class="p-3 sm:p-4 space-y-1.5 flex-1">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.dashboard') ? 'bg-[var(--surface-clay-blue)] text-[var(--text-accent)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--surface-clay-hover)] hover:text-[var(--text-primary)]' }}">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
@@ -111,13 +122,14 @@
             </a>
         </nav>
 
-        <div class="p-4 border-t border-[var(--border-clay)]">
+        <div class="p-3 sm:p-4 border-t border-[var(--border-clay)]">
             <a href="{{ route('chat.index') }}" class="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition py-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                 </svg>
                 {{ __('Kembali ke Aplikasi User') }}
             </a>
+        </div>
         </div>
     </aside>
 
@@ -143,12 +155,20 @@
         </div>
         @endif
 
-        <main class="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
+        <main class="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
             @yield('content')
         </main>
     </div>
 
     <script>
+        const adminMobileNavToggle = document.getElementById('adminMobileNavToggle');
+        const adminNavDrawer = document.getElementById('adminNavDrawer');
+        if (adminMobileNavToggle && adminNavDrawer) {
+            adminMobileNavToggle.addEventListener('click', () => {
+                const isHidden = adminNavDrawer.classList.toggle('hidden');
+                adminMobileNavToggle.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+            });
+        }
         const themeBtnAdmin = document.getElementById('themeToggleBtnAdmin');
         if (themeBtnAdmin) {
             themeBtnAdmin.addEventListener('click', () => {

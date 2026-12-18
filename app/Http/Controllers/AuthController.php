@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\IndonesiaRegionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -52,18 +54,38 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    public function showRegister(): View
+    public function showRegister(IndonesiaRegionService $regions): View
     {
-        return view('auth.register');
+        return view('auth.register', [
+            'provinces' => $regions->getProvinces(),
+        ]);
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request, IndonesiaRegionService $regions): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'phone' => ['required', 'string', 'min:9', 'max:25', 'regex:/^(\+62|62|0)[0-9\s\-]{8,20}$/'],
+            'province_code' => ['required', 'string', 'max:10'],
+            'regency_code' => ['required', 'string', 'max:10'],
+            'village_code' => ['required', 'string', 'max:20'],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
         ]);
+
+        $resolvedRegion = $regions->resolveSelection(
+            $validated['province_code'],
+            $validated['regency_code'],
+            $validated['village_code']
+        );
+
+        if ($resolvedRegion === null) {
+            throw ValidationException::withMessages([
+                'village_code' => __('Alamat provinsi, kota/kabupaten, atau desa yang dipilih tidak valid.'),
+            ]);
+        }
+
+        $normalizedPhone = preg_replace('/[\s\-]+/', '', trim($validated['phone'])) ?? trim($validated['phone']);
 
         $currentLocale = session('locale') ?? $request->cookie('weisz_locale') ?? config('app.locale', 'id');
         if (! in_array($currentLocale, ['id', 'en'], true)) {
@@ -73,6 +95,14 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
+            'phone' => $normalizedPhone,
+            'province_code' => $resolvedRegion['province_code'],
+            'province' => $resolvedRegion['province'],
+            'regency_code' => $resolvedRegion['regency_code'],
+            'regency' => $resolvedRegion['regency'],
+            'village_code' => $resolvedRegion['village_code'],
+            'village' => $resolvedRegion['village'],
+            'address' => $resolvedRegion['address'],
             'password' => Hash::make($validated['password']),
             'role' => 'user',
             'locale' => $currentLocale,

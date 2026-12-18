@@ -5,20 +5,23 @@
 @section('content')
 <div class="space-y-8">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
-        <div>
-            <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                {{ __('Manajemen Hirarki Masalah') }}
-            </h1>
-            <p class="text-xs text-[var(--txt-secondary)] mt-0.5">
-                {{ __('Kelola Kategori Utama &rarr; Subkategori &rarr; Topik Percakapan yang menjadi sumber konteks AI Weisz.') }}
-            </p>
+    <div class="clay-blue p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <x-clay-3d.process-figure step="1" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 hidden sm:inline-flex" />
+            <div>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                    {{ __('Manajemen Hirarki Masalah') }}
+                </h1>
+                <p class="text-xs text-[var(--txt-secondary)] mt-0.5">
+                    {{ __('Kelola Kategori Utama &rarr; Subkategori &rarr; Topik Percakapan yang menjadi sumber konteks AI Weisz.') }}
+                </p>
+            </div>
         </div>
     </div>
 
     <!-- Quick Add Forms Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="weisz-card p-5 space-y-4">
+        <div class="clay-card p-5 space-y-4">
             <h2 class="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                 <div class="clay-badge-num w-6 h-6 text-xs">1</div>
                 {{ __('Tambah Kategori Utama') }}

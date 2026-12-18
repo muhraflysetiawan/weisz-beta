@@ -3,10 +3,10 @@
 @section('title', __('Pilih Subkategori') . ' | ' . $category->name . ' | Weisz')
 
 @section('full_content')
-<div class="w-full relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-between py-8 sm:py-12 bg-[var(--bg-page)] transition-colors">
+<div class="w-full relative overflow-x-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-between py-8 sm:py-12 clay-mesh-bg transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full my-auto space-y-8 sm:space-y-10">
         <div class="flex items-center justify-between gap-3 pb-1">
-            <a href="{{ route('explore.categories') }}" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-4 group" title="{{ __('Kembali ke Kategori') }}">
+            <a href="{{ route('explore.categories') }}" class="clay-btn-secondary text-xs sm:text-sm py-2 px-4 group" title="{{ __('Kembali ke Kategori') }}">
                 <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                 </svg>
@@ -14,10 +14,10 @@
             </a>
         </div>
 
-        <div class="clay-card-static p-6 sm:p-9 space-y-5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="space-y-2 flex-1">
-                    <h1 class="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[var(--text-primary)]">
+        <div class="clay-card p-4 sm:p-9 space-y-4 sm:space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                <div class="space-y-1.5 sm:space-y-2 flex-1">
+                    <h1 class="font-serif-display text-xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[var(--text-primary)]">
                         {{ __('Kerucutkan Subkategori') }}
                     </h1>
                     <p class="text-xs sm:text-sm md:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
@@ -26,11 +26,7 @@
                 </div>
 
                 <div class="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-[18px] bg-[var(--surface-clay-blue)] border border-[var(--border-clay)] shrink-0 max-w-xs">
-                    <div class="w-10 h-10 rounded-[14px] bg-[var(--surface-clay)] border border-[var(--border-clay)] flex items-center justify-center shrink-0 text-[var(--text-accent)]">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
-                        </svg>
-                    </div>
+                    <x-clay-3d.process-figure step="2" class="w-11 h-11 shrink-0" />
                     <div class="min-w-0 pr-1">
                         <p class="text-xs text-[var(--text-muted)] font-medium">{{ __('Kategori Aktif') }}</p>
                         <p class="text-xs sm:text-sm font-semibold text-[var(--text-primary)] truncate">{{ $category->name }}</p>
@@ -48,42 +44,42 @@
 
                     <div class="grid grid-cols-4 relative z-10 text-center">
                         <div class="flex justify-center">
-                            <a href="{{ route('explore.categories') }}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] font-bold text-sm sm:text-base flex items-center justify-center shadow-[var(--clay-btn-primary)] ring-4 sm:ring-6 ring-[var(--surface-clay)] hover:scale-105 transition-transform cursor-pointer" title="{{ __('Kembali ke Kategori') }}">
+                            <a href="{{ route('explore.categories') }}" class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] font-bold text-xs sm:text-base flex items-center justify-center shadow-[var(--clay-btn-primary)] ring-4 sm:ring-6 ring-[var(--surface-clay)] hover:scale-105 transition-transform cursor-pointer" title="{{ __('Kembali ke Kategori') }}">
                                 1
                             </a>
                         </div>
 
                         <div class="flex justify-center">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] font-bold text-sm sm:text-base flex items-center justify-center shadow-[var(--clay-btn-primary)] ring-4 sm:ring-6 ring-[var(--surface-clay)] scale-105 transition-all">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] font-bold text-xs sm:text-base flex items-center justify-center shadow-[var(--clay-btn-primary)] ring-4 sm:ring-6 ring-[var(--surface-clay)] scale-105 transition-all">
                                 2
                             </div>
                         </div>
 
                         <div class="flex justify-center">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-well)] text-[var(--text-muted)] border border-[var(--border-clay)] font-bold text-sm sm:text-base flex items-center justify-center ring-4 sm:ring-6 ring-[var(--surface-clay)] transition-all">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-well)] text-[var(--text-muted)] border border-[var(--border-clay)] font-bold text-xs sm:text-base flex items-center justify-center ring-4 sm:ring-6 ring-[var(--surface-clay)] transition-all">
                                 3
                             </div>
                         </div>
 
                         <div class="flex justify-center">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-well)] text-[var(--text-muted)] border border-[var(--border-clay)] font-bold text-sm sm:text-base flex items-center justify-center ring-4 sm:ring-6 ring-[var(--surface-clay)] transition-all">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-well)] text-[var(--text-muted)] border border-[var(--border-clay)] font-bold text-xs sm:text-base flex items-center justify-center ring-4 sm:ring-6 ring-[var(--surface-clay)] transition-all">
                                 4
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-4 text-center mt-2.5">
-                    <a href="{{ route('explore.categories') }}" class="text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition" title="{{ __('Kembali ke Kategori') }}">
+                <div class="grid grid-cols-4 text-center mt-2">
+                    <a href="{{ route('explore.categories') }}" class="text-[10.5px] sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition truncate px-0.5" title="{{ __('Kembali ke Kategori') }}">
                         {{ __('Kategori') }}
                     </a>
-                    <p class="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                    <p class="text-[10.5px] sm:text-sm font-semibold text-[var(--text-primary)] truncate px-0.5">
                         {{ __('Subkategori') }}
                     </p>
-                    <p class="text-xs sm:text-sm font-medium text-[var(--text-muted)]">
+                    <p class="text-[10.5px] sm:text-sm font-medium text-[var(--text-muted)] truncate px-0.5">
                         {{ __('Topik') }}
                     </p>
-                    <p class="text-xs sm:text-sm font-medium text-[var(--text-muted)]">
+                    <p class="text-[10.5px] sm:text-sm font-medium text-[var(--text-muted)] truncate px-0.5">
                         {{ __('Konfirmasi') }}
                     </p>
                 </div>

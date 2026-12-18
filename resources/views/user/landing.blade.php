@@ -3,13 +3,29 @@
 @section('title', __('Weisz | Teman Refleksi & Pemahaman Emosi'))
 
 @section('full_content')
-<div class="w-full flex flex-col">
+<div class="w-full flex flex-col overflow-x-hidden clay-mesh-bg relative">
 
-    <section class="w-full py-16 sm:py-24 lg:py-28 border-b border-[var(--border)] bg-[var(--bg-page)]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                <div class="lg:col-span-7 space-y-6 text-left">
-                    <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[52px] font-medium tracking-tight text-[var(--text-primary)] leading-[1.16]">
+    <!-- 1. HERO SECTION + INTERACTIVE PREVIEW -->
+    <section class="w-full py-10 sm:py-20 lg:py-24 border-b border-[var(--border)] relative overflow-hidden">
+        <!-- Ambient Blur Orbs -->
+        <div class="absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-sky-300/25 dark:bg-sky-500/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-32 -right-24 w-[460px] h-[460px] rounded-full bg-blue-300/25 dark:bg-indigo-500/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 text-left relative">
+                    <!-- Floating Clay Stickers -->
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="clay-sticker-blob text-xs animate-clay-bob">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            {{ __('Pendamping Refleksi 24/7') }}
+                        </span>
+                        <span class="clay-sticker-starburst w-8 h-8 animate-clay-float" style="animation-delay: 0.4s;" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif-display text-[30px] sm:text-5xl lg:text-[50px] font-medium tracking-tight text-[var(--text-primary)] leading-[1.16]">
                         {{ __('Ruang Nyaman Mengurai') }} {{ __('Rasa dan') }}
                         <em class="italic text-[var(--text-accent)]">{{ __('Pikiran') }}</em> {{ __('Bersama Weisz') }}
                     </h1>
@@ -18,23 +34,69 @@
                         {{ __('Temukan ketenangan saat kepala terasa penuh. Menggabungkan sistem pakar psikologis terstruktur dengan teman ngobrol AI penuh empati, siap mendengarkan tanpa menghakimi 24/7.') }}
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                        <a href="{{ Auth::check() ? route('chat.quick') : route('register') }}" class="weisz-btn-primary min-h-[44px] px-6 py-3 text-sm sm:text-base">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <a href="{{ Auth::check() ? route('chat.quick') : route('register') }}" class="clay-btn-primary min-h-[46px] px-6 py-3 text-sm sm:text-base">
                             {{ __('Mulai Refleksi Sekarang') }}
                         </a>
 
-                        <a href="{{ route('explore.categories') }}" class="weisz-btn-secondary min-h-[44px] px-6 py-3 text-sm sm:text-base">
+                        <a href="{{ route('explore.categories') }}" class="clay-btn-secondary min-h-[46px] px-6 py-3 text-sm sm:text-base">
                             {{ __('Lihat Topik Refleksi') }}
                         </a>
                     </div>
+
+                    <!-- Mini Showcase Highlight Cards -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-2">
+                        <div class="clay-card group p-2.5 sm:p-3.5 text-center space-y-1.5" style="border-radius: 20px;">
+                            <div class="flex justify-center">
+                                <x-clay-3d.feature-icon icon="shield" class="w-8 h-8 sm:w-10 sm:h-10" />
+                            </div>
+                            <p class="text-[10.5px] sm:text-xs font-semibold text-[var(--text-primary)] leading-tight">{{ __('Privasi Penuh') }}</p>
+                        </div>
+                        <div class="clay-card group p-2.5 sm:p-3.5 text-center space-y-1.5" style="border-radius: 20px;">
+                            <div class="flex justify-center">
+                                <x-clay-3d.feature-icon icon="brain" class="w-8 h-8 sm:w-10 sm:h-10" />
+                            </div>
+                            <p class="text-[10.5px] sm:text-xs font-semibold text-[var(--text-primary)] leading-tight">{{ __('Sistem Pakar') }}</p>
+                        </div>
+                        <div class="clay-card group p-2.5 sm:p-3.5 text-center space-y-1.5" style="border-radius: 20px;">
+                            <div class="flex justify-center">
+                                <x-clay-3d.feature-icon icon="clock" class="w-8 h-8 sm:w-10 sm:h-10" />
+                            </div>
+                            <p class="text-[10.5px] sm:text-xs font-semibold text-[var(--text-primary)] leading-tight">{{ __('Aktif 24/7') }}</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="lg:col-span-5 w-full">
-                    <div class="clay-card-static p-5 sm:p-6 space-y-4">
-                        <div class="flex items-center justify-between pb-3 border-b border-[var(--border-clay)]">
+                <!-- Right Column: 3D Hero Mascot + Interactive Live Preview Window -->
+                <div class="lg:col-span-6 w-full space-y-5 relative">
+                    <!-- 3D Hero Clay Mascot Showcase -->
+                    <div class="clay-blue p-4 sm:p-5 relative overflow-visible">
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="w-full sm:w-1/2 flex justify-center">
+                                <x-clay-3d.hero-companion class="w-full max-w-[230px]" />
+                            </div>
+                            <div class="w-full sm:w-1/2 space-y-2.5 text-center sm:text-left">
+                                <span class="clay-pill-blue text-[11px]">{{ __('Teman Refleksi 3D') }}</span>
+                                <h2 class="font-serif-display text-lg sm:text-xl font-medium text-[var(--text-primary)] leading-snug">
+                                    {{ __('Ceritakan Bebanmu, Urai Pelan-Pelan') }}
+                                </h2>
+                                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                                    {{ __('Ruang dialog hangat berbasis AI & aturan pakar psikologis untuk menjaga ketenangan pikiranmu.') }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Preview Window with Perched Mini 3D Bot -->
+                    <div class="clay-card p-5 sm:p-6 space-y-4 relative">
+                        <div class="absolute -top-7 right-5 z-20 hidden sm:block">
+                            <x-clay-3d.chat-bot-mini class="w-13 h-13" />
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-clay)] pr-0 sm:pr-14">
                             <div class="flex items-center gap-2">
-                                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                                <p class="text-xs font-medium text-[var(--text-muted)]">{{ __('Pratinjau Ruang Refleksi') }}</p>
+                                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <p class="text-xs font-semibold text-[var(--text-muted)]">{{ __('Pratinjau Ruang Refleksi') }}</p>
                             </div>
                             <p id="demoCategoryBadge" class="clay-pill-blue text-[11px] transition-all duration-300">
                                 {{ __('Tekanan Akademik') }}
@@ -42,7 +104,7 @@
                         </div>
 
                         <!-- Chat stream container with stable height -->
-                        <div id="demoChatMessages" class="min-h-[260px] flex flex-col justify-end space-y-3.5 transition-opacity duration-300">
+                        <div id="demoChatMessages" class="min-h-[190px] sm:min-h-[220px] flex flex-col justify-end space-y-3.5 transition-opacity duration-300">
                             <div class="flex justify-end w-full">
                                 <div class="max-w-[86%] rounded-2xl rounded-tr-sm bg-[var(--sky-100)] dark:bg-[var(--surface-gentle)] border border-[var(--sky-200)] dark:border-[var(--border-gentle)] text-[var(--sky-800)] dark:text-[var(--text-primary)] px-4 py-3 text-xs sm:text-[13.5px] leading-relaxed shadow-xs">
                                     &ldquo;{{ __('Jujur aku kewalahan banget sama skripsi dan ekspektasi keluarga belakangan ini. Pengin istirahat tapi rasa bersalah terus muncul...') }}&rdquo;
@@ -71,7 +133,7 @@
                                 <p id="demoInputText" class="truncate text-[var(--text-primary)] font-normal hidden"></p>
                                 <div id="demoInputCursor" class="w-1.5 h-3.5 bg-[var(--sky-600)] dark:bg-[var(--sky-400)] ml-0.5 animate-pulse hidden"></div>
                             </div>
-                            <div id="demoSendBtn" class="w-9 h-9 rounded-full bg-[var(--sky-600)] dark:bg-[var(--sky-300)] text-white dark:text-[#14181d] flex items-center justify-center shrink-0 transition-all duration-200 shadow-xs">
+                            <div id="demoSendBtn" class="w-9 h-9 rounded-full bg-[var(--sky-600)] dark:bg-[var(--sky-300)] text-white dark:text-[#14181d] flex items-center justify-center shrink-0 transition-all duration-200 shadow-[var(--clay-btn-primary)]">
                                 <svg class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                                 </svg>
@@ -83,57 +145,57 @@
         </div>
     </section>
 
-    <section class="w-full py-16 sm:py-22 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div class="max-w-xl space-y-2">
-                <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--text-primary)]">{{ __('Alur Terstruktur Weisz') }}</h2>
-                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{{ __('Bukan sekadar chat biasa. Setiap sesi terkunci pada konteks spesifikmu agar refleksi tetap fokus.') }}</p>
+    <!-- 2. HOW IT WORKS / PROCESS SECTION (4 STEP CLAY FIGURES) -->
+    <section class="w-full py-12 sm:py-22 border-b border-[var(--border)] bg-[var(--bg-subtle)]/70 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="max-w-xl space-y-2">
+                    <span class="clay-pill-blue text-xs">{{ __('Cara Kerja Sistem') }}</span>
+                    <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--text-primary)]">{{ __('Alur Terstruktur Weisz') }}</h2>
+                    <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{{ __('Bukan sekadar chat biasa. Setiap sesi terkunci pada konteks spesifikmu agar refleksi tetap fokus.') }}</p>
+                </div>
             </div>
 
             <div id="alurSection" class="relative pt-2 pb-2">
-                <div class="hidden md:block absolute top-6 sm:top-7 left-[12.5%] right-[12.5%] h-1 z-0" aria-hidden="true">
+                <div class="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-1.5 z-0" aria-hidden="true">
                     <div class="w-full h-full bg-[var(--border)] rounded-full overflow-hidden">
                         <div id="alurProgressBar" class="h-full bg-[var(--sky-600)] dark:bg-[var(--sky-300)] rounded-full transition-all duration-300" style="width: 33.33%;"></div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 relative z-10">
-                    <div class="alur-step-item flex flex-col items-start md:items-center md:text-center group cursor-pointer" data-step="1">
-                        <div id="alurCircle-1" class="alur-step-circle w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center transition shrink-0">
-                            <div class="alur-icon-mask" style="--icon-url: url('{{ asset('images/logo/heart.svg') }}');" aria-hidden="true"></div>
-                        </div>
-                        <h3 class="font-semibold text-base text-[var(--text-primary)] mt-4">{{ __('Pilih Masalah') }}</h3>
-                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed max-w-xs">
-                            {{ __('Pilih kategori utama emosi atau relasi, lalu kerucutkan ke topik spesifik.') }}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+                    <div class="alur-step-item clay-card p-6 flex flex-col items-start lg:items-center lg:text-center group cursor-pointer space-y-3" data-step="1">
+                        <div id="alurCircle-1" class="alur-step-circle w-8 h-8 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center text-xs font-bold shrink-0">1</div>
+                        <x-clay-3d.process-figure step="1" class="w-16 h-16" />
+                        <h3 class="font-semibold text-base text-[var(--text-primary)]">{{ __('Pilih Masalah') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                            {{ __('Pilih kategori utama emosi atau relasi, lalu kerucutkan ke subkategori & topik spesifik.') }}
                         </p>
                     </div>
 
-                    <div class="alur-step-item flex flex-col items-start md:items-center md:text-center group cursor-pointer" data-step="2">
-                        <div id="alurCircle-2" class="alur-step-circle w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center transition shrink-0">
-                            <div class="alur-icon-mask" style="--icon-url: url('{{ asset('images/logo/target.svg') }}');" aria-hidden="true"></div>
-                        </div>
-                        <h3 class="font-semibold text-base text-[var(--text-primary)] mt-4">{{ __('Kunci Konteks') }}</h3>
-                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed max-w-xs">
-                            {{ __('Konfirmasi topikmu agar obrolan AI tetap fokus dan tidak melebar ke mana-mana.') }}
+                    <div class="alur-step-item clay-card p-6 flex flex-col items-start lg:items-center lg:text-center group cursor-pointer space-y-3" data-step="2">
+                        <div id="alurCircle-2" class="alur-step-circle w-8 h-8 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center text-xs font-bold shrink-0">2</div>
+                        <x-clay-3d.process-figure step="2" class="w-16 h-16" />
+                        <h3 class="font-semibold text-base text-[var(--text-primary)]">{{ __('Kunci Konteks') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                            {{ __('Konfirmasi suasana hati dan topikmu agar obrolan AI tetap fokus dan tidak melebar.') }}
                         </p>
                     </div>
 
-                    <div class="alur-step-item flex flex-col items-start md:items-center md:text-center group cursor-pointer" data-step="3">
-                        <div id="alurCircle-3" class="alur-step-circle w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center transition shrink-0">
-                            <div class="alur-icon-mask" style="--icon-url: url('{{ asset('images/logo/machine-learning.svg') }}');" aria-hidden="true"></div>
-                        </div>
-                        <h3 class="font-semibold text-base text-[var(--text-primary)] mt-4">{{ __('AI + Expert System') }}</h3>
-                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed max-w-xs">
+                    <div class="alur-step-item clay-card p-6 flex flex-col items-start lg:items-center lg:text-center group cursor-pointer space-y-3" data-step="3">
+                        <div id="alurCircle-3" class="alur-step-circle w-8 h-8 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center text-xs font-bold shrink-0">3</div>
+                        <x-clay-3d.process-figure step="3" class="w-16 h-16" />
+                        <h3 class="font-semibold text-base text-[var(--text-primary)]">{{ __('AI + Expert System') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
                             {{ __('AI mendengarkan ceritamu, sementara aturan pakar mengevaluasi faktor pemicu secara objektif.') }}
                         </p>
                     </div>
 
-                    <div class="alur-step-item flex flex-col items-start md:items-center md:text-center group cursor-pointer" data-step="4">
-                        <div id="alurCircle-4" class="alur-step-circle w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center transition shrink-0">
-                            <div class="alur-icon-mask" style="--icon-url: url('{{ asset('images/logo/clipboard.svg') }}');" aria-hidden="true"></div>
-                        </div>
-                        <h3 class="font-semibold text-base text-[var(--text-primary)] mt-4">{{ __('Rangkuman & Rujukan') }}</h3>
-                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed max-w-xs">
+                    <div class="alur-step-item clay-card p-6 flex flex-col items-start lg:items-center lg:text-center group cursor-pointer space-y-3" data-step="4">
+                        <div id="alurCircle-4" class="alur-step-circle w-8 h-8 rounded-full bg-[var(--surface-gentle)] text-[var(--text-gentle)] border border-[var(--border-gentle)] flex items-center justify-center text-xs font-bold shrink-0">4</div>
+                        <x-clay-3d.process-figure step="4" class="w-16 h-16" />
+                        <h3 class="font-semibold text-base text-[var(--text-primary)]">{{ __('Rangkuman & Rujukan') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
                             {{ __('Dapatkan rangkuman poin refleksi dan rekomendasi psikolog berlisensi jika diperlukan.') }}
                         </p>
                     </div>
@@ -142,16 +204,18 @@
         </div>
     </section>
 
+    <!-- 3. CATEGORIES SHOWCASE (3D CLAY BOOKS) -->
     @if($categories->isNotEmpty())
-    <section class="w-full py-16 sm:py-22 border-b border-[var(--border)] bg-[var(--bg-page)]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section class="w-full py-12 sm:py-22 border-b border-[var(--border)] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div class="space-y-1.5 max-w-2xl">
+                    <span class="clay-pill-blue text-xs">{{ __('Eksplorasi Topik') }}</span>
                     <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--text-primary)]">{{ __('Kategori Masalah yang Sering Dihadapi') }}</h2>
                     <p class="text-xs sm:text-sm text-[var(--text-secondary)]">{{ __('Arahkan kursor pada kartu untuk melihat topik subkategori secara ringkas.') }}</p>
                 </div>
                 <div class="shrink-0">
-                    <a href="{{ route('explore.categories') }}" class="weisz-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-[16px] shadow-[var(--clay-rest)] hover:shadow-[var(--clay-lift)]">
+                    <a href="{{ route('explore.categories') }}" class="clay-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold">
                         <p>{{ __('Lihat Selengkapnya') }}</p>
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -163,7 +227,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
                 @foreach($categories as $category)
                 <a href="{{ route('explore.subcategories', $category->slug) }}" class="book clay-book p-5 flex flex-col justify-between group cursor-pointer">
-                    <!-- Inside Content: Terbuka saat cover berotasi -80deg pada hover -->
+                    <!-- Inside Content: Terbuka saat cover berotasi -85deg pada hover -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2 border-b border-[var(--border-clay)] pb-2.5">
                             <p class="clay-pill-blue text-[11px] font-semibold tracking-wide">
@@ -243,7 +307,7 @@
             </div>
 
             <div class="flex justify-center pt-2">
-                <a href="{{ route('explore.categories') }}" class="weisz-btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-[18px] shadow-[var(--clay-rest)] hover:shadow-[var(--clay-lift)]">
+                <a href="{{ route('explore.categories') }}" class="clay-btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold">
                     <p>{{ __('Lihat Selengkapnya (:count Kategori)', ['count' => $totalCategoriesCount ?? $categories->count()]) }}</p>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -254,12 +318,74 @@
     </section>
     @endif
 
-    <section class="w-full py-16 sm:py-22 border-b border-[var(--border-clay)] bg-[var(--bg-subtle)]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 4. FEATURES / SERVICES SECTION (3D GRADIENT ICONS + PULSE STATUS) -->
+    <section class="w-full py-16 sm:py-22 border-b border-[var(--border)] bg-[var(--bg-subtle)]/70 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+            <div class="max-w-2xl space-y-2">
+                <span class="clay-pill-blue text-xs">{{ __('Layanan & Keunggulan') }}</span>
+                <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--text-primary)]">{{ __('Dirancang untuk Ketenangan & Keamanan Emosional') }}</h2>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{{ __('Setiap fitur memadukan empati percakapan dengan keamanan psikologis yang terukur.') }}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="clay-card group p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <x-clay-3d.feature-icon icon="shield" />
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-semibold text-[var(--text-primary)]">{{ __('Privasi Penuh') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">{{ __('Bebas bercerita tanpa syarat identitas KTP atau nomor HP.') }}</p>
+                    </div>
+                </div>
+
+                <div class="clay-card group p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <x-clay-3d.feature-icon icon="brain" />
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse" style="animation-delay: 0.3s;"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-semibold text-[var(--text-primary)]">{{ __('Sistem Pakar') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">{{ __('Evaluasi konteks terstruktur berlandaskan metode psikologis.') }}</p>
+                    </div>
+                </div>
+
+                <div class="clay-card group p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <x-clay-3d.feature-icon icon="clock" />
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" style="animation-delay: 0.6s;"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-semibold text-[var(--text-primary)]">{{ __('Pendengar 24/7') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">{{ __('Selalu tersedia kapan pun kepalamu butuh ruang untuk jeda.') }}</p>
+                    </div>
+                </div>
+
+                <div class="clay-card group p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <x-clay-3d.feature-icon icon="heart" />
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" style="animation-delay: 0.9s;"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-semibold text-[var(--text-primary)]">{{ __('Deteksi Risiko Aman') }}</h3>
+                        <p class="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">{{ __('Menghubungkan ke rujukan psikolog atau psikiater berlisensi saat diperlukan.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY US / PROFESSIONALS TEAM SECTION (CLAY GROUP AVATARS) -->
+    <section class="w-full py-12 sm:py-22 border-b border-[var(--border-clay)] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-5 w-full">
-                    <div class="clay-card-static overflow-hidden aspect-[4/3]">
-                        <img src="{{ asset('images/psychiatrist_illustration.jpg') }}" alt="{{ __('Ilustrasi Konsultasi Psikiater & Profesional') }}" class="w-full h-full object-cover" loading="lazy">
+                    <div class="clay-blue p-6 sm:p-8 flex flex-col items-center justify-center space-y-4">
+                        <x-clay-3d.group-avatars class="w-full max-w-[300px]" />
+                        <div class="clay-pill text-[11px]">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            {{ __('Terhubung dengan Tenaga Ahli Terverifikasi') }}
+                        </div>
                     </div>
                 </div>
 
@@ -272,7 +398,7 @@
                         {{ __('Weisz tidak menjual konsultasi atau memungut biaya. Kami menyediakan informasi kontak psikolog & psikiater terverifikasi yang dapat kamu hubungi secara mandiri jika sistem pakar mendeteksi kebutuhan dukungan profesional.') }}
                     </p>
                     <div class="pt-1">
-                        <a href="{{ route('professionals') }}" class="weisz-btn-primary min-h-[44px] px-5 py-2.5 text-sm">
+                        <a href="{{ route('professionals') }}" class="clay-btn-primary min-h-[44px] px-6 py-2.5 text-sm">
                             {{ __('Rekomendasi Pakar') }}
                         </a>
                     </div>
@@ -281,8 +407,9 @@
         </div>
     </section>
 
-    <section class="w-full py-16 sm:py-22 bg-[var(--bg-page)]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 6. ABOUT SECTION (TWO-CHARACTER 3D EMPATHY DIALOGUE SCENE) -->
+    <section class="w-full py-12 sm:py-22 border-b border-[var(--border)] bg-[var(--bg-subtle)]/70 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                 <div class="lg:col-span-7 space-y-6 text-left">
                     <div class="space-y-2">
@@ -297,24 +424,109 @@
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
-                        <div class="clay-card-blue p-4 space-y-1.5">
-                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Privasi Penuh') }}</h3>
-                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Bebas bercerita tanpa syarat identitas KTP atau nomor HP.') }}</p>
+                        <div class="clay-blue p-4 space-y-1.5" style="border-radius: 22px;">
+                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Empati Hangat') }}</h3>
+                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Nada bicara adaptif sesuai suasana hatimu saat ini.') }}</p>
                         </div>
-                        <div class="clay-card-blue p-4 space-y-1.5">
-                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Sistem Pakar') }}</h3>
-                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Evaluasi konteks terstruktur berlandaskan metode psikologis.') }}</p>
+                        <div class="clay-blue p-4 space-y-1.5" style="border-radius: 22px;">
+                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Berbasis Aturan') }}</h3>
+                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Menjaga percakapan tetap aman dan terarah.') }}</p>
                         </div>
-                        <div class="clay-card-blue p-4 space-y-1.5">
-                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Pendengar 24/7') }}</h3>
-                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Selalu tersedia kapan pun kepalamu butuh ruang untuk jeda.') }}</p>
+                        <div class="clay-blue p-4 space-y-1.5" style="border-radius: 22px;">
+                            <h3 class="text-sm font-semibold text-[var(--text-accent)]">{{ __('Rangkuman Jelas') }}</h3>
+                            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ __('Langkah kecil terukur setelah setiap sesi berakhir.') }}</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-5 w-full">
-                    <div class="clay-card-static overflow-hidden aspect-[4/3]">
-                        <img src="{{ asset('images/about_weisz_illustration.jpg') }}" alt="{{ __('Ilustrasi Tentang Weisz') }}" class="w-full h-full object-cover" loading="lazy">
+                    <div class="clay-blue p-6 sm:p-8 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/30 dark:bg-sky-400/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
+                        <x-clay-3d.about-dialogue class="w-full max-w-[320px]" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ / HELP SECTION (3D THINKER CHARACTER + CLAY ACCORDION) -->
+    <section class="w-full py-12 sm:py-22 border-b border-[var(--border)] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 w-full">
+                    <div class="clay-blue p-6 sm:p-8 flex flex-col items-center text-center space-y-4">
+                        <x-clay-3d.faq-thinker class="w-full max-w-[250px]" />
+                        <div class="space-y-1">
+                            <span class="clay-pill text-[11px]">{{ __('Pusat Bantuan') }}</span>
+                            <h2 class="font-serif-display text-xl sm:text-2xl font-medium text-[var(--text-primary)]">{{ __('Pertanyaan Umum') }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-3.5">
+                    @php
+                        $faqs = [
+                            [
+                                'q' => __('Apakah percakapan di Weisz bersifat rahasia?'),
+                                'a' => __('Ya. Kamu dapat bercerita tanpa menyertakan identitas sensitif seperti KTP atau nomor HP, dan hanya kamu yang dapat mengakses riwayat sesimu.'),
+                            ],
+                            [
+                                'q' => __('Apakah Weisz menggantikan psikolog atau psikiater?'),
+                                'a' => __('Tidak. Weisz adalah pendamping refleksi emosi dan sistem pakar terpandu, bukan alat diagnosis medis. Jika terdeteksi beban emosional berat, Weisz menyediakan rujukan profesional berlisensi.'),
+                            ],
+                            [
+                                'q' => __('Mengapa harus memilih kategori dan topik sebelum chat?'),
+                                'a' => __('Penguncian konteks membantu AI dan sistem pakar memahami akar masalahmu secara fokus sehingga respon lebih relevan dan tidak melebar.'),
+                            ],
+                            [
+                                'q' => __('Apakah layanan Weisz berbayar?'),
+                                'a' => __('Tidak. Ruang refleksi dan direktori rujukan profesional di Weisz dapat digunakan secara gratis tanpa komisi.'),
+                            ],
+                        ];
+                    @endphp
+
+                    @foreach($faqs as $idx => $faq)
+                    <div class="clay-card overflow-hidden" style="border-radius: 24px;">
+                        <button type="button" onclick="toggleLandingFaq({{ $idx }})" class="w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none">
+                            <span class="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{{ $faq['q'] }}</span>
+                            <span id="faqChevron_{{ $idx }}" class="w-8 h-8 rounded-full bg-[var(--surface-well)] border border-[var(--border-clay)] flex items-center justify-center text-[var(--text-accent)] shrink-0 transition-transform duration-200 {{ $idx === 0 ? 'rotate-180' : '' }}">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+                            </span>
+                        </button>
+                        <div id="faqBody_{{ $idx }}" class="{{ $idx === 0 ? '' : 'hidden' }} px-4 sm:px-5 pb-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-clay)]/70 pt-3">
+                            {{ $faq['a'] }}
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FINAL CTA BANNER (OPEN-ARMS 3D CHARACTER + CONFETTI CELEBRATION) -->
+    <section class="w-full py-12 sm:py-22 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="clay-blue p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 flex justify-center">
+                        <x-clay-3d.cta-greeter class="w-full max-w-[210px]" />
+                    </div>
+                    <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+                        <span class="clay-pill text-xs">{{ __('Mulai Sekarang') }}</span>
+                        <h2 class="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[var(--text-primary)] leading-tight">
+                            {{ __('Siap Mengurai Beban Pikiran dengan Lebih Tenang?') }}
+                        </h2>
+                        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            {{ __('Ambil jeda sejenak hari ini. Pilih topik yang sedang mengganjal hatimu dan mulai refleksi terarah bersama Weisz.') }}
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
+                            <a href="{{ Auth::check() ? route('chat.quick') : route('register') }}" onclick="launchClayConfetti(event, this.href)" class="clay-btn-primary w-full sm:w-auto px-7 py-3.5 text-sm sm:text-base">
+                                {{ __('Mulai Refleksi Sekarang') }}
+                            </a>
+                            <a href="{{ route('explore.categories') }}" class="clay-btn-secondary w-full sm:w-auto px-6 py-3.5 text-sm sm:text-base">
+                                {{ __('Jelajahi Kategori') }}
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -556,5 +768,82 @@
             runChatLoop();
         }
     });
+
+    function toggleLandingFaq(idx) {
+        const body = document.getElementById('faqBody_' + idx);
+        const chevron = document.getElementById('faqChevron_' + idx);
+        if (!body) return;
+
+        const isHidden = body.classList.contains('hidden');
+        document.querySelectorAll('[id^="faqBody_"]').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('[id^="faqChevron_"]').forEach(el => el.classList.remove('rotate-180'));
+
+        if (isHidden) {
+            body.classList.remove('hidden');
+            if (chevron) chevron.classList.add('rotate-180');
+        }
+    }
+
+    function launchClayConfetti(event, targetUrl) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+        if (event) event.preventDefault();
+
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        const colors = ['#2b74ae', '#8dc5f2', '#fb7185', '#facc15', '#34d399', '#ffffff'];
+        const particles = Array.from({ length: 48 }, () => {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 4 + Math.random() * 8;
+            return {
+                x: canvas.width / 2,
+                y: canvas.height * 0.65,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 4,
+                size: 5 + Math.random() * 6,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: 1,
+                rotation: Math.random() * Math.PI
+            };
+        });
+
+        let frame = 0;
+        function tick() {
+            frame++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.25;
+                p.alpha = Math.max(0, 1 - frame / 32);
+                p.rotation += 0.12;
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65, 2);
+                ctx.fill();
+                ctx.restore();
+            });
+            if (frame < 32) {
+                requestAnimationFrame(tick);
+            } else {
+                canvas.remove();
+            }
+        }
+        requestAnimationFrame(tick);
+
+        if (targetUrl) {
+            setTimeout(() => { window.location.href = targetUrl; }, 380);
+        }
+    }
 </script>
 @endpush

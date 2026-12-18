@@ -49,6 +49,7 @@ return [
         'symbols' => 'Isian :attribute harus berisi setidaknya satu simbol.',
         'uncompromised' => 'Isian :attribute telah muncul dalam kebocoran data. Silakan pilih :attribute yang berbeda.',
     ],
+    'regex' => 'Format :attribute tidak valid.',
     'required' => 'Kolom :attribute wajib diisi.',
     'required_if' => 'Kolom :attribute wajib diisi bila :other adalah :value.',
     'required_unless' => 'Kolom :attribute wajib diisi kecuali :other memiliki nilai :values.',
@@ -64,6 +65,10 @@ return [
     'attributes' => [
         'name' => 'nama',
         'email' => 'alamat email',
+        'phone' => 'nomor HP',
+        'province_code' => 'provinsi',
+        'regency_code' => 'kota/kabupaten',
+        'village_code' => 'desa/kelurahan',
         'password' => 'kata sandi',
         'current_password' => 'kata sandi saat ini',
     ],

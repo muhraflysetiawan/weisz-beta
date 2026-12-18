@@ -117,9 +117,7 @@
     <aside id="chatSidebar" class="w-72 lg:w-76 h-full h-screen h-[100dvh] bg-[var(--bg-subtle)] border-r border-[var(--border)] flex flex-col shrink-0 transition-all duration-200 z-50 fixed inset-y-0 left-0 md:static -translate-x-full md:translate-x-0 shadow-lg md:shadow-none select-none">
         <div id="sidebarHeaderBox" class="sidebar-header-box p-3.5 sm:p-4 border-b border-[var(--border)] flex items-center justify-between shrink-0">
             <a href="{{ route('chat.index') }}" id="sidebarLogo" class="sidebar-logo flex items-center gap-2.5 group min-w-0" title="Weisz">
-                <div class="w-9 h-9 rounded-[14px] bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] shadow-[var(--clay-btn-primary)] flex items-center justify-center font-bold text-lg shrink-0">
-                    W
-                </div>
+                <img src="{{ asset('images/weisz-logo.png') }}" alt="Weisz" class="w-9 h-9 rounded-[12px] object-contain bg-white/95 p-1 shadow-[var(--clay-rest)] border border-[var(--border-clay)] shrink-0">
                 <p class="sidebar-text font-bold text-xl tracking-tight text-[var(--text-primary)] truncate">Weisz</p>
             </a>
 
@@ -252,11 +250,11 @@
     <main class="flex-1 h-full min-h-0 flex flex-col overflow-hidden relative bg-transparent z-10 min-w-0 transition-all duration-300">
         
         <!-- Floating Controls: Mobile Hamburger & Quick Safety (Poin 43) -->
-        <div id="chatHeaderControls" class="absolute top-0 inset-x-0 h-14 px-4 sm:px-6 md:px-10 flex items-center justify-between pointer-events-none z-30">
+        <div id="chatHeaderControls" class="absolute top-0 inset-x-0 h-14 px-3 sm:px-6 md:px-10 flex items-center justify-between pointer-events-none z-30">
             <div class="flex items-center gap-2 pointer-events-auto">
                 <!-- Toggle Sidebar Button (Mobile drawer only) -->
-                <button type="button" id="openSidebarBtn" onclick="handleOpenSidebar()" aria-label="Buka Menu" class="md:hidden w-12 h-12 rounded-2xl border border-[var(--border-color)] bg-white/95 dark:bg-[#1f1f1f]/95 backdrop-blur-md flex items-center justify-center text-[var(--txt-primary)] hover:text-[var(--brand-main)] transition shadow-xs shrink-0 cursor-pointer pointer-events-auto" title="Buka Sidebar">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <button type="button" id="openSidebarBtn" onclick="handleOpenSidebar()" aria-label="Buka Menu" class="md:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-[var(--border-color)] bg-white/95 dark:bg-[#1f1f1f]/95 backdrop-blur-md flex items-center justify-center text-[var(--txt-primary)] hover:text-[var(--brand-main)] transition shadow-xs shrink-0 cursor-pointer pointer-events-auto" title="Buka Sidebar">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
@@ -363,7 +361,7 @@
                             <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
                                 {{ __('Seiring kita mengurai cerita, suasana perasaanmu bisa berkembang. Bagaimana kondisimu saat ini? Pilih salah satu untuk membantu Weisz menyesuaikan nada bicara dengan hatimu:') }}
                             </p>
-                            <div class="grid grid-cols-5 gap-2 sm:gap-3 pt-1">
+                            <div class="grid grid-cols-5 gap-1.5 sm:gap-3 pt-1">
                                 @foreach(\App\Services\MoodExpertService::getMoods() as $mKey => $mVal)
                                     @php
                                         $isThisChosen = ($selectedMoodKey === $mKey);
@@ -578,65 +576,77 @@
         <div id="exploreRoomSection" class="flex-1 h-full min-h-0 flex flex-col overflow-hidden relative bg-transparent z-10 {{ (empty($startWithProfile) && empty($startWithTopics) && empty($startWithProfessionals) && (!empty($startWithExplore) || empty($session))) ? '' : 'hidden' }}">
             <div id="exploreScrollContainer" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-16 sm:pt-8 pb-6 sm:pb-8 space-y-6 sm:space-y-8 no-scrollbar chat-room-scroll">
                 <div class="max-w-5xl mx-auto w-full space-y-6 sm:space-y-8 pb-12">
-                    <div class="weisz-card p-5 sm:p-8 space-y-5">
-                        <div class="space-y-1.5">
-                            <h1 id="exploreStepTitle" class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                                {{ __('Apa yang Sedang Mengganjal Pikiranmu?') }}
-                            </h1>
-                            <p id="exploreStepDescription" class="text-xs sm:text-sm md:text-base text-[var(--text-secondary)] leading-relaxed">
-                                {{ __('Pilih kategori situasi yang paling mendekati kondisimu saat ini. Setiap kategori dirancang dengan konteks psikologis spesifik untuk mengurai keresahanmu secara bertahap dan terarah.') }}
-                            </p>
+                    <div class="clay-card p-4 sm:p-8 space-y-4 sm:space-y-5 relative">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <h1 id="exploreStepTitle" class="font-serif-display text-xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                                    {{ __('Apa yang Sedang Mengganjal Pikiranmu?') }}
+                                </h1>
+                                <p id="exploreStepDescription" class="text-xs sm:text-sm md:text-base text-[var(--text-secondary)] leading-relaxed">
+                                    {{ __('Pilih kategori situasi yang paling mendekati kondisimu saat ini. Setiap kategori dirancang dengan konteks psikologis spesifik untuk mengurai keresahanmu secara bertahap dan terarah.') }}
+                                </p>
+                            </div>
+                            <x-clay-3d.chat-bot-mini class="w-14 h-14 shrink-0 hidden sm:inline-flex" />
                         </div>
 
-                        <!-- Stepper Progress Bar 3 Step -->
+                        <!-- Stepper Progress Bar 4 Step -->
                         <div class="relative w-full pt-2">
                             <!-- Track & Animated Progress Bar -->
                             <div class="relative w-full">
-                                <div class="absolute inset-x-[16.6%] top-1/2 -translate-y-1/2 h-2 sm:h-2.5 z-0 pointer-events-none" aria-hidden="true">
+                                <div class="absolute inset-x-[12.5%] top-1/2 -translate-y-1/2 h-2 sm:h-2.5 z-0 pointer-events-none" aria-hidden="true">
                                     <div class="w-full h-full bg-neutral-200/80 dark:bg-neutral-800 rounded-full overflow-hidden">
                                         <div id="roomExploreProgressBar" class="h-full bg-[#252525] dark:bg-white rounded-full transition-all duration-500 shadow-xs" style="width: 0%;"></div>
                                     </div>
                                 </div>
 
-                                <!-- 3 Step Circles Grid -->
-                                <div class="grid grid-cols-3 relative z-10 text-center">
+                                <!-- 4 Step Circles Grid -->
+                                <div class="grid grid-cols-4 relative z-10 text-center">
                                     <!-- Step 1 Circle -->
                                     <div class="flex justify-center">
-                                        <button type="button" id="stepCircle1" onclick="goToExploreStep(1)" class="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#252525] text-white dark:bg-white dark:text-[#252525] font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-lg shadow-black/10 dark:shadow-black/40 ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] scale-105 transition-all cursor-pointer" title="{{ __('Langkah 1: Kategori') }}">
+                                        <button type="button" id="stepCircle1" onclick="goToExploreStep(1)" class="w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-[#252525] text-white dark:bg-white dark:text-[#252525] font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-lg shadow-black/10 dark:shadow-black/40 ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] scale-105 transition-all cursor-pointer" title="{{ __('Langkah 1: Kategori') }}">
                                             1
                                         </button>
                                     </div>
                                     <!-- Step 2 Circle -->
                                     <div class="flex justify-center">
-                                        <button type="button" id="stepCircle2" onclick="goToExploreStep(2)" class="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[var(--card-secondary)] text-[var(--txt-tertiary)] border-2 border-[var(--border-color)] font-extrabold text-xs sm:text-sm flex items-center justify-center ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] transition-all cursor-not-allowed" disabled title="{{ __('Langkah 2: Topik') }}">
+                                        <button type="button" id="stepCircle2" onclick="goToExploreStep(2)" class="w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-[var(--card-secondary)] text-[var(--txt-tertiary)] border-2 border-[var(--border-color)] font-extrabold text-xs sm:text-sm flex items-center justify-center ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] transition-all cursor-not-allowed" disabled title="{{ __('Langkah 2: Subkategori') }}">
                                             2
                                         </button>
                                     </div>
                                     <!-- Step 3 Circle -->
                                     <div class="flex justify-center">
-                                        <button type="button" id="stepCircle3" onclick="goToExploreStep(3)" class="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[var(--card-secondary)] text-[var(--txt-tertiary)] border-2 border-[var(--border-color)] font-extrabold text-xs sm:text-sm flex items-center justify-center ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] transition-all cursor-not-allowed" disabled title="{{ __('Langkah 3: Konfirmasi') }}">
+                                        <button type="button" id="stepCircle3" onclick="goToExploreStep(3)" class="w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-[var(--card-secondary)] text-[var(--txt-tertiary)] border-2 border-[var(--border-color)] font-extrabold text-xs sm:text-sm flex items-center justify-center ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] transition-all cursor-not-allowed" disabled title="{{ __('Langkah 3: Topik') }}">
                                             3
+                                        </button>
+                                    </div>
+                                    <!-- Step 4 Circle -->
+                                    <div class="flex justify-center">
+                                        <button type="button" id="stepCircle4" onclick="goToExploreStep(4)" class="w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-[var(--card-secondary)] text-[var(--txt-tertiary)] border-2 border-[var(--border-color)] font-extrabold text-xs sm:text-sm flex items-center justify-center ring-4 sm:ring-6 ring-[var(--card-surface)] dark:ring-[#1f1f1f] transition-all cursor-not-allowed" disabled title="{{ __('Langkah 4: Konfirmasi') }}">
+                                            4
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Step Labels Grid -->
-                            <div class="grid grid-cols-3 text-center mt-2.5">
-                                <button type="button" id="stepLabel1" onclick="goToExploreStep(1)" class="text-xs sm:text-sm font-bold text-[var(--txt-primary)] transition cursor-pointer">
+                            <div class="grid grid-cols-4 text-center mt-2">
+                                <button type="button" id="stepLabel1" onclick="goToExploreStep(1)" class="text-[10.5px] sm:text-sm font-bold text-[var(--txt-primary)] transition cursor-pointer truncate px-0.5">
                                     {{ __('Kategori') }}
                                 </button>
-                                <button type="button" id="stepLabel2" onclick="goToExploreStep(2)" class="text-xs sm:text-sm font-medium text-[var(--txt-tertiary)] transition cursor-not-allowed" disabled>
+                                <button type="button" id="stepLabel2" onclick="goToExploreStep(2)" class="text-[10.5px] sm:text-sm font-medium text-[var(--txt-tertiary)] transition cursor-not-allowed truncate px-0.5" disabled>
+                                    {{ __('Subkategori') }}
+                                </button>
+                                <button type="button" id="stepLabel3" onclick="goToExploreStep(3)" class="text-[10.5px] sm:text-sm font-medium text-[var(--txt-tertiary)] transition cursor-not-allowed truncate px-0.5" disabled>
                                     {{ __('Topik') }}
                                 </button>
-                                <button type="button" id="stepLabel3" onclick="goToExploreStep(3)" class="text-xs sm:text-sm font-medium text-[var(--txt-tertiary)] transition cursor-not-allowed" disabled>
+                                <button type="button" id="stepLabel4" onclick="goToExploreStep(4)" class="text-[10.5px] sm:text-sm font-medium text-[var(--txt-tertiary)] transition cursor-not-allowed truncate px-0.5" disabled>
                                     {{ __('Konfirmasi') }}
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- STEP 1 CONTAINER: Categories List with Dropdowns -->
+                    <!-- STEP 1 CONTAINER: Categories Grid (3 Columns) -->
                     <div id="exploreStep1Container" class="space-y-4">
                         <div class="flex items-center justify-between pb-1">
                             @if($session)
@@ -656,87 +666,36 @@
                             @endif
                         </div>
 
-                        <!-- Vertical List of Categories -->
-                        <div class="flex flex-col gap-3.5 sm:gap-4">
+                        <!-- 3-Column Grid of Category Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
                             @foreach($exploreCategories as $cat)
-                            <div id="categoryItem_{{ $cat->id }}" class="category-accordion-item rounded-3xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] transition-all duration-300 shadow-xs overflow-hidden">
-                                <button type="button" 
-                                    id="categoryHeader_{{ $cat->id }}" 
-                                    onclick="toggleCategoryAccordion('{{ $cat->id }}')" 
-                                    class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-neutral-50/50 dark:hover:bg-white/[0.02] transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-main)]"
-                                    aria-expanded="false"
-                                    aria-controls="categoryDropdown_{{ $cat->id }}">
-                                    
-                                    <div class="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-                                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[var(--card-secondary)] border border-[var(--border-color)]/80 flex items-center justify-center text-[var(--brand-main)] shrink-0 transition-colors group-hover:border-[var(--brand-main)]/50 group-hover:bg-[var(--card-surface)]">
-                                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[var(--brand-main)]" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
-                                            </svg>
+                            <div onclick="selectCategory('{{ $cat->id }}')" data-clay-tilt class="clay-card-interactive group p-6 sm:p-7 flex flex-col justify-between">
+                                <div class="space-y-4 flex-1 flex flex-col justify-between">
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <div class="clay-icon-pill w-11 h-11 rounded-[14px] bg-[var(--surface-clay-blue)] border border-[var(--border-clay)] flex items-center justify-center text-[var(--text-accent)]">
+                                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+                                                </svg>
+                                            </div>
+                                            <p class="clay-pill-well">
+                                                {{ $cat->subcategories->count() }} {{ __('Subkategori') }}
+                                            </p>
                                         </div>
-                                        
-                                        <div class="min-w-0 flex-1">
-                                            <h2 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition truncate">
+                                        <div class="space-y-1.5 pt-1">
+                                            <h2 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition line-clamp-2">
                                                 {{ $cat->name }}
                                             </h2>
-                                            <p class="text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-1 sm:line-clamp-2 mt-0.5 leading-relaxed">
+                                            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
                                                 {{ $cat->description }}
                                             </p>
                                         </div>
                                     </div>
-
-                                    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                                        <p class="clay-pill-well text-[11px] sm:text-xs">
-                                            {{ $cat->subcategories->count() }} {{ __('Subkategori') }}
-                                        </p>
-                                        <div class="category-chevron w-8 h-8 rounded-full flex items-center justify-center bg-[var(--card-secondary)] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform duration-300">
-                                            <svg class="w-4 h-4 transition-transform duration-300 transform" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </button>
-
-                                <div id="categoryDropdown_{{ $cat->id }}" class="category-dropdown hidden border-t border-[var(--border-color)]/80 bg-neutral-50/50 dark:bg-black/20 p-3 sm:p-5 transition-all">
-                                    <div class="flex flex-col gap-2.5 sm:gap-3">
-                                        @forelse($cat->subcategories as $sub)
-                                        <button type="button" 
-                                            onclick="selectSubcategoryFromDropdown('{{ $cat->id }}', '{{ $sub->id }}')" 
-                                            class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#252525] border border-[var(--border-color)] hover:border-[var(--brand-main)]/60 hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/20 transition-all duration-200 group flex items-center justify-between gap-3 cursor-pointer">
-                                            
-                                            <div class="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                                                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--surface-clay-blue)] border border-[var(--border-clay)] flex items-center justify-center text-[var(--text-accent)] shrink-0">
-                                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
-                                                    </svg>
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <h3 class="text-xs sm:text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand-main)] transition truncate">
-                                                        {{ $sub->name }}
-                                                    </h3>
-                                                    @if($sub->description)
-                                                    <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] line-clamp-1 mt-0.5">
-                                                        {{ $sub->description }}
-                                                    </p>
-                                                    @endif
-                                                </div>
-                                            </div>
-
-                                            <div class="flex items-center gap-2.5 shrink-0">
-                                                <p class="clay-pill-well text-[10px] sm:text-[11px] py-1 px-2.5">
-                                                    {{ $sub->topics_count ?? $sub->topics->count() }} {{ __('Topik') }}
-                                                </p>
-                                                <div class="w-7 h-7 rounded-xl flex items-center justify-center bg-[var(--card-secondary)] text-[var(--text-secondary)] group-hover:bg-[var(--brand-main)] group-hover:text-white transition-colors">
-                                                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                                    </svg>
-                                                </div>
-                                            </div>
-                                        </button>
-                                        @empty
-                                        <p class="text-xs text-[var(--text-secondary)] italic p-3 text-center">
-                                            {{ __('Belum ada subkategori tersedia untuk kategori ini.') }}
-                                        </p>
-                                        @endforelse
+                                    <div class="pt-3 border-t border-[var(--border-clay)] flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-accent)] transition">
+                                        <p class="clay-arrow-cue">{{ __('Pilih Kategori') }}</p>
+                                        <svg class="clay-arrow-cue w-4 h-4 text-[var(--text-accent)]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                        </svg>
                                     </div>
                                 </div>
                             </div>
@@ -744,7 +703,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 2 CONTAINER: Topics Grid with Back Button -->
+                    <!-- STEP 2 CONTAINER: Subcategories Grid with Back Button -->
                     <div id="exploreStep2Container" class="hidden space-y-5">
                         <div class="flex items-center justify-between gap-3 pb-1">
                             <button type="button" onclick="goToExploreStep(1)" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-3.5 inline-flex items-center gap-2 group cursor-pointer" title="{{ __('Kembali ke Pilihan Kategori') }}">
@@ -752,6 +711,26 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                                 </svg>
                                 <p>{{ __('Kembali ke Kategori') }}</p>
+                            </button>
+
+                            <div id="selectedCategoryBadge" class="hidden sm:flex items-center gap-2">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <div id="subcategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 CONTAINER: Topics Grid with Back Button -->
+                    <div id="exploreStep3Container" class="hidden space-y-5">
+                        <div class="flex items-center justify-between gap-3 pb-1">
+                            <button type="button" onclick="goToExploreStep(2)" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-3.5 inline-flex items-center gap-2 group cursor-pointer" title="{{ __('Kembali ke Pilihan Subkategori') }}">
+                                <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                                </svg>
+                                <p>{{ __('Kembali ke Subkategori') }}</p>
                             </button>
 
                             <div id="selectedSubcategoryBadge" class="hidden sm:flex items-center gap-2">
@@ -764,10 +743,10 @@
                         </div>
                     </div>
 
-                    <!-- STEP 3 CONTAINER: Mood Confirmation & Start Form with Back Button -->
-                    <div id="exploreStep3Container" class="hidden space-y-5">
+                    <!-- STEP 4 CONTAINER: Mood Confirmation & Start Form with Back Button -->
+                    <div id="exploreStep4Container" class="hidden space-y-5">
                         <div class="flex items-center justify-between gap-3 pb-1">
-                            <button type="button" onclick="goToExploreStep(2)" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-3.5 inline-flex items-center gap-2 group cursor-pointer" title="{{ __('Kembali ke Pilihan Topik') }}">
+                            <button type="button" onclick="goToExploreStep(3)" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-3.5 inline-flex items-center gap-2 group cursor-pointer" title="{{ __('Kembali ke Pilihan Topik') }}">
                                 <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                                 </svg>
@@ -780,11 +759,11 @@
                         </div>
 
                         <!-- Mood Expressions Card (5 Pilihan Ilustrasi Ekspresi Suasana Hati) -->
-                        <div class="rounded-3xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] p-5 sm:p-8 space-y-6 shadow-xs">
-                            <div class="grid grid-cols-5 gap-2.5 sm:gap-4 md:gap-5">
+                        <div class="clay-card-static p-4 sm:p-8 space-y-5 sm:space-y-6">
+                            <div class="grid grid-cols-5 gap-1.5 sm:gap-4 md:gap-5">
                                 @foreach($allMoods as $key => $mood)
                                 <button type="button" 
-                                    class="room-mood-card relative aspect-square p-1.5 sm:p-2.5 rounded-2xl sm:rounded-3xl border-2 border-[var(--border-color)] hover:border-[var(--brand-main)]/70 bg-[var(--card-secondary)] transition-all duration-200 flex items-center justify-center group cursor-pointer hover:shadow-md overflow-hidden" 
+                                    class="room-mood-card relative aspect-square p-1 sm:p-2 rounded-xl sm:rounded-3xl border-2 border-[var(--border-clay)] hover:border-[var(--sky-500)] bg-[var(--surface-well)] shadow-[var(--clay-rest)] hover:shadow-[var(--clay-lift)] hover:-translate-y-1 transition-all duration-200 flex items-center justify-center group cursor-pointer overflow-hidden" 
                                     data-mood="{{ $key }}"
                                     onclick="selectRoomMood('{{ $key }}')"
                                     title="{{ $mood['label'] }}">
@@ -792,7 +771,7 @@
                                          alt="{{ $mood['label'] }}" 
                                          class="w-full h-full object-cover rounded-xl sm:rounded-2xl group-hover:scale-105 transition-transform duration-300 pointer-events-none">
                                     
-                                    <div class="room-check-indicator absolute top-2 right-2 sm:top-3 sm:right-3 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#252525] text-white dark:bg-white dark:text-[#252525] flex items-center justify-center shadow-md opacity-0 transition-opacity pointer-events-none">
+                                    <div class="room-check-indicator absolute top-2 right-2 sm:top-3 sm:right-3 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] flex items-center justify-center shadow-[var(--clay-btn-primary)] opacity-0 transition-opacity pointer-events-none">
                                         <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                                         </svg>
@@ -1063,18 +1042,14 @@
                     </div>
 
                     <!-- Empty State saat pencarian / filter tidak ditemukan -->
-                    <div id="topicsEmptyState" class="hidden rounded-3xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] p-10 sm:p-14 text-center space-y-4 shadow-xs">
-                        <div class="w-16 h-16 rounded-2xl bg-[var(--card-secondary)] border border-[var(--border-color)] flex items-center justify-center mx-auto text-[var(--txt-tertiary)]">
-                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                            </svg>
-                        </div>
+                    <div id="topicsEmptyState" class="hidden clay-card p-10 sm:p-14 text-center space-y-4">
+                        <x-clay-3d.empty-cloud class="w-24 h-20 mx-auto" />
                         <div class="space-y-1">
                             <p class="text-base font-bold text-[var(--txt-primary)]">{{ __('Tidak ada topik yang sesuai dengan pencarianmu') }}</p>
                             <p class="text-xs sm:text-sm text-[var(--txt-secondary)]">{{ __('Coba gunakan kata kunci yang lebih umum atau pilih kategori lain di atas.') }}</p>
                         </div>
                         <div>
-                            <button type="button" onclick="resetTopicsFilter()" class="px-5 py-2.5 rounded-xl bg-[var(--card-secondary)] hover:bg-[var(--card-hover)] border border-[var(--border-color)] text-xs sm:text-sm font-semibold text-[var(--txt-primary)] transition shadow-2xs inline-flex items-center gap-2 cursor-pointer">
+                            <button type="button" onclick="resetTopicsFilter()" class="clay-btn-secondary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
                                 {{ __('Reset Pencarian') }}
                             </button>
                         </div>
@@ -1169,18 +1144,14 @@
                     </div>
 
                     <!-- Empty State saat pencarian pakar tidak ditemukan -->
-                    <div id="professionalsEmptyState" class="hidden rounded-3xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] p-10 sm:p-14 text-center space-y-4 shadow-xs">
-                        <div class="w-16 h-16 rounded-2xl bg-[var(--card-secondary)] border border-[var(--border-color)] flex items-center justify-center mx-auto text-[var(--txt-tertiary)]">
-                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                            </svg>
-                        </div>
+                    <div id="professionalsEmptyState" class="hidden clay-card p-10 sm:p-14 text-center space-y-4">
+                        <x-clay-3d.empty-cloud class="w-24 h-20 mx-auto" />
                         <div class="space-y-1">
                             <p class="text-base font-bold text-[var(--txt-primary)]">{{ __('Tidak ada pakar yang sesuai dengan pencarianmu') }}</p>
                             <p class="text-xs sm:text-sm text-[var(--txt-secondary)]">{{ __('Coba gunakan kata kunci lain seperti nama, keahlian, atau kota.') }}</p>
                         </div>
                         <div>
-                            <button type="button" onclick="resetProfessionalsFilter()" class="px-5 py-2.5 rounded-xl bg-[var(--card-secondary)] hover:bg-[var(--card-hover)] border border-[var(--border-color)] text-xs sm:text-sm font-semibold text-[var(--txt-primary)] transition shadow-2xs inline-flex items-center gap-2 cursor-pointer">
+                            <button type="button" onclick="resetProfessionalsFilter()" class="clay-btn-secondary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
                                 {{ __('Reset Pencarian') }}
                             </button>
                         </div>
@@ -1377,6 +1348,7 @@
     const exploreStep1Container = document.getElementById('exploreStep1Container');
     const exploreStep2Container = document.getElementById('exploreStep2Container');
     const exploreStep3Container = document.getElementById('exploreStep3Container');
+    const exploreStep4Container = document.getElementById('exploreStep4Container');
     const exploreScrollContainer = document.getElementById('exploreScrollContainer');
 
     function openNewChatExplore() {
@@ -1388,18 +1360,6 @@
         selectedSubcategory = null;
         selectedTopic = null;
         selectedMood = null;
-
-        // Reset any open accordion
-        document.querySelectorAll('.category-dropdown').forEach(dd => dd.classList.add('hidden'));
-        document.querySelectorAll('.category-accordion-item button[aria-expanded]').forEach(btn => {
-            btn.setAttribute('aria-expanded', 'false');
-            const chevron = btn.querySelector('.category-chevron svg');
-            if (chevron) chevron.classList.remove('rotate-180');
-        });
-        document.querySelectorAll('.category-accordion-item').forEach(it => {
-            it.classList.remove('border-[var(--brand-main)]/60', 'shadow-md');
-            it.classList.add('border-[var(--border-color)]');
-        });
 
         if (messagesContainer) messagesContainer.classList.add('hidden');
         if (chatComposerArea) chatComposerArea.classList.add('hidden');
@@ -2104,15 +2064,20 @@
     const stepMetadata = {
         1: {
             title: @json(__('Apa yang Sedang Mengganjal Pikiranmu?')),
-            desc: @json(__('Pilih kategori situasi dan buka subkategori yang paling sesuai dengan kondisimu saat ini. Setiap kategori dirancang dengan konteks psikologis spesifik untuk mengurai keresahanmu secara bertahap dan terarah.')),
+            desc: @json(__('Pilih kategori situasi yang paling mendekati kondisimu saat ini. Setiap kategori dirancang dengan konteks psikologis spesifik untuk mengurai keresahanmu secara bertahap dan terarah.')),
             progress: "0%"
         },
         2: {
-            title: @json(__('Pilih Topik Percakapan')),
-            desc: @json(__('Pilih topik yang paling mewakili situasi yang sedang kamu alami. Weisz akan mengunci konteks ini agar sesi berlangsung terarah dan tidak melebar.')),
-            progress: "50%"
+            title: @json(__('Kerucutkan Subkategori')),
+            desc: @json(__('Pilih area yang paling relevan untuk membantumu memfokuskan cerita pada aspek yang paling mengganggu pikiranmu.')),
+            progress: "33.33%"
         },
         3: {
+            title: @json(__('Pilih Topik Percakapan')),
+            desc: @json(__('Pilih topik yang paling mewakili situasi yang sedang kamu alami. Weisz akan mengunci konteks ini agar sesi berlangsung terarah dan tidak melebar.')),
+            progress: "66.66%"
+        },
+        4: {
             title: @json(__('Bagaimana kondisi atau perasaanmu saat ini?')),
             desc: @json(__('Pilih ekspresi yang paling menggambarkan suasana hatimu agar Weisz AI dapat memahami dan masuk ke suasana hatimu secara tepat.')),
             progress: "100%"
@@ -2130,7 +2095,7 @@
             exploreStepDescription.textContent = stepMetadata[step].desc;
         }
 
-        for (let i = 1; i <= 3; i++) {
+        for (let i = 1; i <= 4; i++) {
             const circle = document.getElementById('stepCircle' + i);
             const label = document.getElementById('stepLabel' + i);
             if (!circle || !label) continue;
@@ -2158,8 +2123,9 @@
     }
 
     function goToExploreStep(step) {
-        if (step === 2 && (!selectedCategory || !selectedSubcategory)) return;
-        if (step === 3 && (!selectedCategory || !selectedSubcategory || !selectedTopic)) return;
+        if (step === 2 && !selectedCategory) return;
+        if (step === 3 && (!selectedCategory || !selectedSubcategory)) return;
+        if (step === 4 && (!selectedCategory || !selectedSubcategory || !selectedTopic)) return;
 
         exploreCurrentStep = step;
         updateStepperUI(step);
@@ -2167,85 +2133,93 @@
         if (exploreStep1Container) exploreStep1Container.classList.toggle('hidden', step !== 1);
         if (exploreStep2Container) exploreStep2Container.classList.toggle('hidden', step !== 2);
         if (exploreStep3Container) exploreStep3Container.classList.toggle('hidden', step !== 3);
-
-        // Keep selected category accordion open when returning to Step 1
-        if (step === 1 && selectedCategory) {
-            const dropdown = document.getElementById('categoryDropdown_' + selectedCategory.id);
-            const header = document.getElementById('categoryHeader_' + selectedCategory.id);
-            const item = document.getElementById('categoryItem_' + selectedCategory.id);
-            if (dropdown && header) {
-                dropdown.classList.remove('hidden');
-                header.setAttribute('aria-expanded', 'true');
-                const chevron = header.querySelector('.category-chevron svg');
-                if (chevron) chevron.classList.add('rotate-180');
-                if (item) {
-                    item.classList.add('border-[var(--brand-main)]/60', 'shadow-md');
-                    item.classList.remove('border-[var(--border-color)]');
-                }
-            }
-        }
+        if (exploreStep4Container) exploreStep4Container.classList.toggle('hidden', step !== 4);
 
         if (exploreScrollContainer) {
             exploreScrollContainer.scrollTop = 0;
         }
     }
 
-    function toggleCategoryAccordion(catId) {
-        const dropdown = document.getElementById('categoryDropdown_' + catId);
-        const header = document.getElementById('categoryHeader_' + catId);
-        const item = document.getElementById('categoryItem_' + catId);
-        if (!dropdown || !header) return;
-
-        const isCurrentlyOpen = !dropdown.classList.contains('hidden');
-
-        // Close all dropdowns
-        document.querySelectorAll('.category-dropdown').forEach(dd => dd.classList.add('hidden'));
-        document.querySelectorAll('.category-accordion-item button[aria-expanded]').forEach(btn => {
-            btn.setAttribute('aria-expanded', 'false');
-            const chevron = btn.querySelector('.category-chevron svg');
-            if (chevron) chevron.classList.remove('rotate-180');
-        });
-        document.querySelectorAll('.category-accordion-item').forEach(it => {
-            it.classList.remove('border-[var(--brand-main)]/60', 'shadow-md');
-            it.classList.add('border-[var(--border-color)]');
-        });
-
-        if (!isCurrentlyOpen) {
-            dropdown.classList.remove('hidden');
-            header.setAttribute('aria-expanded', 'true');
-            const chevron = header.querySelector('.category-chevron svg');
-            if (chevron) chevron.classList.add('rotate-180');
-            if (item) {
-                item.classList.add('border-[var(--brand-main)]/60', 'shadow-md');
-                item.classList.remove('border-[var(--border-color)]');
-            }
-            selectedCategory = exploreCategoriesData.find(c => c.id == catId);
-        }
-    }
-
     function selectCategory(catId) {
-        toggleCategoryAccordion(catId);
-    }
-
-    function selectSubcategoryFromDropdown(catId, subId) {
         selectedCategory = exploreCategoriesData.find(c => c.id == catId);
         if (!selectedCategory) return;
 
-        selectedSubcategory = (selectedCategory.subcategories || []).find(s => s.id == subId);
-        if (!selectedSubcategory) return;
+        selectedSubcategory = null;
+        selectedTopic = null;
+        selectedMood = null;
 
-        renderTopicsList(selectedSubcategory);
-
-        const badge = document.getElementById('selectedSubcategoryBadge');
-        if (badge) {
-            badge.innerHTML = `
-                <p class="clay-pill-blue text-xs font-semibold">${selectedCategory.name}</p>
-                <p class="text-xs text-[var(--text-muted)]">/</p>
-                <p class="clay-pill text-xs font-semibold text-[var(--text-primary)]">${selectedSubcategory.name}</p>
+        const categoryBadge = document.getElementById('selectedCategoryBadge');
+        if (categoryBadge) {
+            categoryBadge.innerHTML = `
+                <p class="clay-pill-blue text-xs font-semibold">${escapeHtml(selectedCategory.name)}</p>
             `;
         }
 
+        const subGrid = document.getElementById('subcategoriesGrid');
+        if (subGrid) {
+            const subcategories = selectedCategory.subcategories || [];
+            if (subcategories.length === 0) {
+                subGrid.innerHTML = `
+                    <div class="col-span-full clay-card-static p-8 text-center space-y-2">
+                        <p class="text-sm font-semibold text-[var(--text-primary)]">{{ __('Belum ada subkategori tersedia untuk kategori ini.') }}</p>
+                        <p class="text-xs text-[var(--text-secondary)]">{{ __('Silakan kembali untuk memilih kategori lain.') }}</p>
+                    </div>
+                `;
+            } else {
+                subGrid.innerHTML = subcategories.map(sub => `
+                    <div onclick="selectSubcategory('${sub.id}')" data-clay-tilt class="clay-card-interactive group p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="clay-icon-pill w-11 h-11 rounded-[14px] bg-[var(--surface-clay-blue)] border border-[var(--border-clay)] flex items-center justify-center text-[var(--text-accent)]">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
+                                        </svg>
+                                    </div>
+                                    <p class="clay-pill-well">
+                                        ${(sub.topics || []).length} {{ __('Topik') }}
+                                    </p>
+                                </div>
+                                <div class="space-y-1.5 pt-1">
+                                    <h2 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition line-clamp-2">
+                                        ${escapeHtml(sub.name)}
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
+                                        ${escapeHtml(sub.description || '')}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border-clay)] flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-accent)] transition">
+                                <p class="clay-arrow-cue">{{ __('Pilih Subkategori') }}</p>
+                                <svg class="clay-arrow-cue w-4 h-4 text-[var(--text-accent)]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                attachClayTilt(subGrid);
+            }
+        }
+
         goToExploreStep(2);
+    }
+
+    function attachClayTilt(container) {
+        if (!container) return;
+        if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            container.querySelectorAll('[data-clay-tilt]').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform = `perspective(800px) translateY(-4px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
     }
 
     function selectSubcategory(subId) {
@@ -2263,8 +2237,20 @@
         }
         if (!selectedSubcategory) return;
 
+        selectedTopic = null;
+        selectedMood = null;
+
+        const badge = document.getElementById('selectedSubcategoryBadge');
+        if (badge) {
+            badge.innerHTML = `
+                <p class="clay-pill-blue text-xs font-semibold">${escapeHtml(selectedCategory.name)}</p>
+                <p class="text-xs text-[var(--text-muted)]">/</p>
+                <p class="clay-pill text-xs font-semibold text-[var(--text-primary)]">${escapeHtml(selectedSubcategory.name)}</p>
+            `;
+        }
+
         renderTopicsList(selectedSubcategory);
-        goToExploreStep(2);
+        goToExploreStep(3);
     }
 
     function renderTopicsList(subcategory) {
@@ -2274,7 +2260,7 @@
         const topics = subcategory.topics || [];
         if (topics.length === 0) {
             topicsGrid.innerHTML = `
-                <div class="col-span-full p-8 text-center rounded-3xl bg-[var(--card-secondary)] border border-[var(--border-color)] space-y-2">
+                <div class="col-span-full clay-card-static p-8 text-center space-y-2">
                     <p class="text-sm font-semibold text-[var(--text-primary)]">{{ __('Belum ada topik aktif untuk subkategori ini.') }}</p>
                     <p class="text-xs text-[var(--text-secondary)]">{{ __('Silakan kembali untuk memilih subkategori lain.') }}</p>
                 </div>
@@ -2287,11 +2273,11 @@
             let chipsHtml = '';
             if (Array.isArray(chips) && chips.length > 0) {
                 chipsHtml = `
-                    <div class="pt-3 mt-2 border-t border-[var(--border-clay)] space-y-2">
-                        <p class="text-xs font-medium text-[var(--text-secondary)]">Mungkin ini yang kamu rasakan:</p>
+                    <div class="pt-3 mt-1 border-t border-[var(--border-clay)] space-y-2.5">
+                        <p class="text-xs font-medium text-[var(--text-secondary)]">{{ __('Mungkin ini yang sedang kamu rasakan:') }}</p>
                         <div class="grid grid-cols-1 gap-1.5">
                             ${chips.slice(0, 3).map(chip => `
-                                <p class="px-3 py-1.5 rounded-[14px] bg-[var(--surface-well)] border border-[var(--border-clay)] shadow-[var(--clay-well)] text-xs text-[var(--text-secondary)] truncate italic">&ldquo;${chip}&rdquo;</p>
+                                <p class="px-3 py-2 rounded-[14px] bg-[var(--surface-well)] border border-[var(--border-clay)] shadow-[var(--clay-well)] text-xs text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate italic transition">&ldquo;${escapeHtml(chip)}&rdquo;</p>
                             `).join('')}
                         </div>
                     </div>
@@ -2299,21 +2285,20 @@
             }
 
             return `
-                <div onclick="selectTopic('${topic.id}')" class="group relative rounded-3xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/40 hover:-translate-y-1 hover:border-[#252525] dark:hover:border-white/50 overflow-hidden cursor-pointer shadow-xs">
-                    <div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-gradient-to-br from-sky-400/15 via-blue-300/10 to-transparent blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" aria-hidden="true"></div>
-                    <div class="space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h2 class="text-base sm:text-lg font-bold text-[var(--txt-primary)] group-hover:text-[var(--brand-main)] transition line-clamp-2">
-                                ${topic.name}
+                <div onclick="selectTopic('${topic.id}')" data-clay-tilt class="clay-card-interactive group p-6 sm:p-7 flex flex-col justify-between">
+                    <div class="space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h2 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition line-clamp-2">
+                                ${escapeHtml(topic.name)}
                             </h2>
-                            <p class="text-xs sm:text-sm text-[var(--txt-secondary)] leading-relaxed">
-                                ${topic.description || ''}
+                            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                                ${escapeHtml(topic.description || '')}
                             </p>
                         </div>
                         ${chipsHtml}
                         <div class="pt-3 border-t border-[var(--border-clay)] flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-accent)] transition">
                             <p class="clay-arrow-cue">{{ __('Pilih Topik Ini') }}</p>
-                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1 text-[var(--brand-main)]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                            <svg class="clay-arrow-cue w-4 h-4 text-[var(--text-accent)]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                             </svg>
                         </div>
@@ -2321,6 +2306,7 @@
                 </div>
             `;
         }).join('');
+        attachClayTilt(topicsGrid);
     }
 
     function selectTopic(topicId) {
@@ -2346,8 +2332,8 @@
         }
 
         document.querySelectorAll('.room-mood-card').forEach(c => {
-            c.classList.remove('border-[#252525]', 'dark:border-white', 'ring-4', 'ring-[#252525]/20', 'dark:ring-white/20', 'scale-[1.03]', 'shadow-lg');
-            c.classList.add('border-[var(--border-color)]');
+            c.classList.remove('border-[var(--sky-600)]', 'dark:border-[var(--sky-400)]', 'ring-4', 'ring-[var(--sky-600)]/20', 'dark:ring-[var(--sky-400)]/20', 'scale-[1.03]', 'shadow-[var(--clay-lift)]');
+            c.classList.add('border-[var(--border-clay)]', 'shadow-[var(--clay-rest)]');
             const ind = c.querySelector('.room-check-indicator');
             if (ind) ind.classList.add('opacity-0');
         });
@@ -2356,19 +2342,19 @@
         const topicSummary = document.getElementById('selectedTopicSummary');
         if (topicSummary) {
             topicSummary.innerHTML = `
-                <div class="p-4 rounded-2xl bg-white dark:bg-[#1f1f1f] border border-[var(--border-color)] space-y-1.5 shadow-xs">
-                    <div class="flex items-center gap-2">
-                        <p class="clay-pill-blue text-[11px] font-semibold">${selectedCategory?.name || ''}</p>
+                <div class="clay-card-static p-5 sm:p-6 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <p class="clay-pill-blue text-[11px] font-semibold">${escapeHtml(selectedCategory?.name || '')}</p>
                         <p class="text-xs text-[var(--text-muted)]">/</p>
-                        <p class="clay-pill text-[11px] font-semibold text-[var(--text-primary)]">${selectedSubcategory?.name || ''}</p>
+                        <p class="clay-pill text-[11px] font-semibold text-[var(--text-primary)]">${escapeHtml(selectedSubcategory?.name || '')}</p>
                     </div>
-                    <h3 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">${selectedTopic.name}</h3>
-                    ${selectedTopic.description ? `<p class="text-xs text-[var(--text-secondary)] leading-relaxed">${selectedTopic.description}</p>` : ''}
+                    <h3 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">${escapeHtml(selectedTopic.name)}</h3>
+                    ${selectedTopic.description ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${escapeHtml(selectedTopic.description)}</p>` : ''}
                 </div>
             `;
         }
 
-        goToExploreStep(3);
+        goToExploreStep(4);
     }
 
     function selectRoomMood(moodKey) {
@@ -2379,12 +2365,12 @@
         document.querySelectorAll('.room-mood-card').forEach(card => {
             const ind = card.querySelector('.room-check-indicator');
             if (card.dataset.mood === moodKey) {
-                card.classList.remove('border-[var(--border-color)]');
-                card.classList.add('border-[#252525]', 'dark:border-white', 'ring-4', 'ring-[#252525]/20', 'dark:ring-white/20', 'scale-[1.03]', 'shadow-lg');
+                card.classList.remove('border-[var(--border-clay)]', 'shadow-[var(--clay-rest)]');
+                card.classList.add('border-[var(--sky-600)]', 'dark:border-[var(--sky-400)]', 'ring-4', 'ring-[var(--sky-600)]/20', 'dark:ring-[var(--sky-400)]/20', 'scale-[1.03]', 'shadow-[var(--clay-lift)]');
                 if (ind) ind.classList.remove('opacity-0');
             } else {
-                card.classList.remove('border-[#252525]', 'dark:border-white', 'ring-4', 'ring-[#252525]/20', 'dark:ring-white/20', 'scale-[1.03]', 'shadow-lg');
-                card.classList.add('border-[var(--border-color)]');
+                card.classList.remove('border-[var(--sky-600)]', 'dark:border-[var(--sky-400)]', 'ring-4', 'ring-[var(--sky-600)]/20', 'dark:ring-[var(--sky-400)]/20', 'scale-[1.03]', 'shadow-[var(--clay-lift)]');
+                card.classList.add('border-[var(--border-clay)]', 'shadow-[var(--clay-rest)]');
                 if (ind) ind.classList.add('opacity-0');
             }
         });
@@ -2400,10 +2386,8 @@
     window.openNewChatExplore = openNewChatExplore;
     window.closeNewChatExplore = closeNewChatExplore;
     window.goToExploreStep = goToExploreStep;
-    window.toggleCategoryAccordion = toggleCategoryAccordion;
     window.selectCategory = selectCategory;
     window.selectSubcategory = selectSubcategory;
-    window.selectSubcategoryFromDropdown = selectSubcategoryFromDropdown;
     window.selectTopic = selectTopic;
     window.selectRoomMood = selectRoomMood;
 
@@ -3895,7 +3879,7 @@
                             <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
                                 Seiring kita mengurai cerita, suasana perasaanmu bisa berkembang. Bagaimana kondisimu saat ini? Pilih salah satu untuk membantu Weisz menyesuaikan nada bicara dengan hatimu:
                             </p>
-                            <div class="grid grid-cols-5 gap-2 sm:gap-3 pt-1">
+                            <div class="grid grid-cols-5 gap-1.5 sm:gap-3 pt-1">
                                 ${renderMoodCheckinButtonsHtml()}
                             </div>
                         </div>

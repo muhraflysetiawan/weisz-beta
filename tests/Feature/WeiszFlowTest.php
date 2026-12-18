@@ -46,6 +46,10 @@ class WeiszFlowTest extends TestCase
         $response = $this->post(route('register'), [
             'name' => 'Budi Santoso',
             'email' => 'budi@weisz.test',
+            'phone' => '081234567890',
+            'province_code' => '32',
+            'regency_code' => '32.15',
+            'village_code' => '32.15.01.1001',
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ]);
@@ -54,8 +58,60 @@ class WeiszFlowTest extends TestCase
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
             'email' => 'budi@weisz.test',
+            'phone' => '081234567890',
+            'province_code' => '32',
+            'province' => 'Jawa Barat',
+            'regency_code' => '32.15',
+            'regency' => 'Kabupaten Karawang',
+            'village_code' => '32.15.01.1001',
+            'village' => 'Karawang Kulon',
+            'address' => 'Karawang Kulon, Kabupaten Karawang, Jawa Barat',
             'role' => 'user',
         ]);
+    }
+
+    public function test_register_requires_phone_and_valid_indonesian_address_dropdowns(): void
+    {
+        $missingFieldsResponse = $this->post(route('register'), [
+            'name' => 'Siti Aminah',
+            'email' => 'siti@weisz.test',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ]);
+
+        $missingFieldsResponse->assertSessionHasErrors([
+            'phone',
+            'province_code',
+            'regency_code',
+            'village_code',
+        ]);
+        $this->assertGuest();
+
+        // Mismatched regency/province hierarchy must fail
+        $mismatchResponse = $this->post(route('register'), [
+            'name' => 'Siti Aminah',
+            'email' => 'siti@weisz.test',
+            'phone' => '081234567890',
+            'province_code' => '31',
+            'regency_code' => '32.15',
+            'village_code' => '32.15.01.1001',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ]);
+
+        $mismatchResponse->assertSessionHasErrors(['village_code']);
+        $this->assertGuest();
+    }
+
+    public function test_region_dropdown_endpoints_return_indonesian_regencies_and_villages(): void
+    {
+        $regenciesResponse = $this->getJson(route('regions.regencies', ['provinceCode' => '32']));
+        $regenciesResponse->assertOk()
+            ->assertJsonFragment(['code' => '32.15', 'name' => 'Kabupaten Karawang']);
+
+        $villagesResponse = $this->getJson(route('regions.villages', ['regencyCode' => '32.15']));
+        $villagesResponse->assertOk()
+            ->assertJsonFragment(['code' => '32.15.01.1001', 'name' => 'Karawang Kulon']);
     }
 
     public function test_user_can_login_and_logout(): void

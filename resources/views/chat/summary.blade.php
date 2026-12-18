@@ -5,21 +5,24 @@
 @section('content')
 <div class="max-w-2xl mx-auto py-6 sm:py-10 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <div>
-            <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                {{ __('Rangkuman Refleksi Percakapan') }}
-            </h1>
-            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-                {{ __('Berikut adalah rangkuman dari apa yang telah kamu bagikan selama sesi ini. Kamu tetap bisa melanjutkan obrolan kapan saja.') }}
-            </p>
+        <div class="flex items-center gap-3.5">
+            <x-clay-3d.process-figure step="4" class="w-13 h-13 shrink-0 hidden sm:inline-flex" />
+            <div>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                    {{ __('Rangkuman Refleksi Percakapan') }}
+                </h1>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+                    {{ __('Berikut adalah rangkuman dari apa yang telah kamu bagikan selama sesi ini. Kamu tetap bisa melanjutkan obrolan kapan saja.') }}
+                </p>
+            </div>
         </div>
 
-        <a href="{{ route('chat.index') }}" class="weisz-btn-secondary text-xs py-2 px-3.5 self-start sm:self-center">
+        <a href="{{ route('chat.index') }}" class="clay-btn-secondary text-xs py-2 px-3.5 self-start sm:self-center shrink-0">
             &larr; {{ __('Ruang Curhat') }}
         </a>
     </div>
 
-    <div class="clay-card-static p-6 sm:p-8 space-y-6">
+    <div class="clay-card p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5 pb-4 border-b border-[var(--border-clay)]">
             <p class="clay-pill-blue text-[11px]">{{ __('Topik Utama') }}</p>
             <h2 class="font-serif-display text-xl font-medium text-[var(--text-primary)] pt-1">

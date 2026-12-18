@@ -15,10 +15,10 @@
     </div>
 
     <!-- Profile Card -->
-    <div class="weisz-card p-6 sm:p-8 space-y-6">
+    <div class="clay-card p-6 sm:p-8 space-y-6">
         <!-- a. Informasi Akun -->
         <div class="flex items-center gap-4 sm:gap-5 pb-6 border-b border-[var(--border-color)]">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#252525] text-white dark:bg-white dark:text-[#252525] flex items-center justify-center font-extrabold text-2xl sm:text-3xl shadow-md ring-4 ring-[var(--card-secondary)] shrink-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[20px] bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] flex items-center justify-center font-extrabold text-2xl sm:text-3xl shadow-[var(--clay-btn-primary)] shrink-0">
                 {{ strtoupper(substr($user->name, 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1">
@@ -29,6 +29,7 @@
                     {{ $user->email }}
                 </p>
             </div>
+            <x-clay-3d.auth-companion class="w-14 h-14 shrink-0 hidden sm:block" />
         </div>
 
         <!-- b. Ubah Nama Akun (Button Save Change di sebelah input) -->

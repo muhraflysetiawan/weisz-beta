@@ -105,8 +105,8 @@ class TranslationService
         }
 
         $apiKey = trim((string) config('services.openrouter.api_key'));
-        $model = (string) config('services.openrouter.model', 'gpt-5.6');
-        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://nevagate.anext.dev/v1'), '/');
+        $model = (string) config('services.openrouter.model', 'glm-5.3-flash');
+        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://api.dattioai.com/v1'), '/');
         $verifySsl = (bool) config('services.openrouter.verify_ssl', false);
         $timeout = (int) config('services.openrouter.timeout', 15);
 
@@ -161,11 +161,12 @@ class TranslationService
 
             $userPrompt = "Translate the following Indonesian UI strings to English:\n".json_encode($chunk, JSON_UNESCAPED_UNICODE);
 
-            $candidateModels = [
+            $candidateModels = array_values(array_unique([
                 $model,
-                'gpt-5.6',
+                'glm-5.3-flash',
+                'deepseek-v4.1-flash',
                 'deepseek-v4-flash',
-            ];
+            ]));
 
             $success = false;
 

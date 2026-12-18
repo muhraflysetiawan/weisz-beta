@@ -14,16 +14,19 @@
     </div>
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <div>
-            <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-                {{ __('Riwayat Sesi Percakapan') }}
-            </h1>
-            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-                {{ __('Daftar seluruh sesi percakapanmu. Semua riwayat obrolan dapat diakses dan dilanjutkan kembali kapan saja.') }}
-            </p>
+        <div class="flex items-center gap-3.5">
+            <x-clay-3d.process-figure step="4" class="w-12 h-12 shrink-0 hidden sm:inline-flex" />
+            <div>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+                    {{ __('Riwayat Sesi Percakapan') }}
+                </h1>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+                    {{ __('Daftar seluruh sesi percakapanmu. Semua riwayat obrolan dapat diakses dan dilanjutkan kembali kapan saja.') }}
+                </p>
+            </div>
         </div>
 
-        <a href="{{ route('explore.categories') }}" class="weisz-btn-primary text-xs py-2 px-4 self-start sm:self-center">
+        <a href="{{ route('explore.categories') }}" class="clay-btn-primary text-xs py-2 px-4 self-start sm:self-center shrink-0">
             + {{ __('Sesi Baru') }}
         </a>
     </div>
@@ -82,19 +85,20 @@
             </div>
         </div>
         @empty
-        <div class="weisz-card p-10 sm:p-12 text-center space-y-4">
+        <div class="clay-card p-10 sm:p-12 text-center space-y-4">
+            <x-clay-3d.empty-cloud class="w-24 h-20 mx-auto" />
             @if(request('search'))
             <p class="text-sm sm:text-base text-[var(--text-secondary)]">
                 {{ __('Tidak ada sesi yang cocok dengan pencarianmu.') }}
             </p>
-            <a href="{{ route('history') }}" class="weisz-btn-secondary text-xs sm:text-sm py-2 px-4 inline-flex">
+            <a href="{{ route('history') }}" class="clay-btn-secondary text-xs sm:text-sm py-2 px-4 inline-flex">
                 {{ __('Reset Pencarian') }}
             </a>
             @else
             <p class="text-sm sm:text-base text-[var(--text-secondary)]">
                 {{ __('Belum ada refleksi. Mulai dari topik yang terasa berat sekarang.') }}
             </p>
-            <a href="{{ route('explore.categories') }}" class="weisz-btn-primary text-xs sm:text-sm py-2.5 px-5 inline-flex">
+            <a href="{{ route('explore.categories') }}" class="clay-btn-primary text-xs sm:text-sm py-2.5 px-5 inline-flex">
                 {{ __('Lihat Topik Refleksi') }}
             </a>
             @endif

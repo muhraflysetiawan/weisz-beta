@@ -3,12 +3,10 @@
 @section('title', __('Masuk ke Weisz'))
 
 @section('content')
-<div class="max-w-md mx-auto py-8 sm:py-16">
-    <div class="weisz-card p-6 sm:p-8 space-y-6">
-        <div class="text-center space-y-2">
-            <div class="w-10 h-10 rounded-[14px] bg-[var(--sky-600)] text-white dark:bg-[var(--sky-400)] dark:text-[#121821] shadow-[var(--clay-btn-primary)] flex items-center justify-center font-bold text-xl mx-auto">
-                W
-            </div>
+<div class="max-w-md mx-auto py-8 sm:py-14 relative">
+    <div class="clay-card p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div class="text-center space-y-2.5">
+            <x-clay-3d.auth-companion class="w-20 h-20 mx-auto" />
             <h1 class="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">{{ __('Masuk ke Weisz') }}</h1>
             <p class="text-xs sm:text-sm text-[var(--text-secondary)]">{{ __('Lanjutkan sesi refleksi dan kelola riwayat percakapanmu.') }}</p>
         </div>

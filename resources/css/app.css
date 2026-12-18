@@ -165,6 +165,165 @@ body {
 }
 
 /* Soft Cloud Clay Cards */
+.clay-card {
+    background-color: var(--surface-clay);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 32px;
+    box-shadow:
+        0 14px 30px -8px rgba(43, 116, 174, 0.14),
+        0 4px 10px -2px rgba(24, 36, 51, 0.05),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.96),
+        inset -4px -5px 12px rgba(134, 188, 232, 0.24);
+    transition: transform 320ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 260ms ease, background-color 180ms ease, border-color 180ms ease;
+    will-change: transform;
+}
+
+.clay-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--surface-clay-hover);
+    border-color: rgba(134, 188, 232, 0.75);
+    box-shadow:
+        0 22px 40px -10px rgba(43, 116, 174, 0.22),
+        0 6px 14px -3px rgba(24, 36, 51, 0.07),
+        inset 3px 3px 10px #ffffff,
+        inset -5px -6px 14px rgba(134, 188, 232, 0.3);
+}
+
+html.dark .clay-card {
+    border-color: rgba(141, 197, 242, 0.16);
+    box-shadow:
+        0 16px 32px -8px rgba(0, 0, 0, 0.5),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.09),
+        inset -4px -5px 12px rgba(0, 0, 0, 0.42);
+}
+
+html.dark .clay-card:hover {
+    border-color: rgba(141, 197, 242, 0.34);
+    box-shadow:
+        0 24px 42px -10px rgba(0, 0, 0, 0.62),
+        inset 2px 2px 8px rgba(141, 197, 242, 0.14),
+        inset -5px -6px 14px rgba(0, 0, 0, 0.48);
+}
+
+.clay-blue {
+    background: linear-gradient(145deg, #f0f8ff 0%, #dceefb 55%, #cfe7fa 100%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 32px;
+    box-shadow:
+        0 16px 34px -8px rgba(43, 116, 174, 0.18),
+        inset 3px 3px 9px rgba(255, 255, 255, 0.92),
+        inset -5px -6px 14px rgba(43, 116, 174, 0.16);
+    transition: transform 320ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 260ms ease, border-color 180ms ease;
+}
+
+html.dark .clay-blue {
+    background: linear-gradient(145deg, #1f3349 0%, #19293b 55%, #152232 100%);
+    border-color: rgba(141, 197, 242, 0.2);
+    box-shadow:
+        0 18px 36px -8px rgba(0, 0, 0, 0.52),
+        inset 2px 2px 6px rgba(141, 197, 242, 0.12),
+        inset -5px -6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.clay-mesh-bg {
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(at 12% 10%, rgba(166, 212, 247, 0.28) 0px, transparent 50%),
+        radial-gradient(at 88% 14%, rgba(207, 230, 250, 0.36) 0px, transparent 48%),
+        radial-gradient(at 78% 82%, rgba(141, 197, 242, 0.22) 0px, transparent 52%),
+        radial-gradient(at 18% 84%, rgba(230, 242, 252, 0.4) 0px, transparent 50%);
+}
+
+html.dark .clay-mesh-bg {
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(at 12% 10%, rgba(43, 116, 174, 0.18) 0px, transparent 50%),
+        radial-gradient(at 88% 14%, rgba(30, 92, 142, 0.16) 0px, transparent 48%),
+        radial-gradient(at 78% 82%, rgba(27, 45, 64, 0.45) 0px, transparent 52%),
+        radial-gradient(at 18% 84%, rgba(21, 34, 50, 0.35) 0px, transparent 50%);
+}
+
+/* Decorative Clay Stickers for Hero */
+.clay-sticker-blob {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: linear-gradient(145deg, #ffffff 0%, #e6f2fc 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 10px 20px -6px rgba(43, 116, 174, 0.22),
+        inset 2px 2px 5px #ffffff,
+        inset -2px -3px 6px rgba(134, 188, 232, 0.3);
+    color: var(--text-accent);
+    font-weight: 700;
+    user-select: none;
+}
+
+html.dark .clay-sticker-blob {
+    background: linear-gradient(145deg, #24384f 0%, #1b2b3d 100%);
+    border-color: rgba(141, 197, 242, 0.25);
+    box-shadow:
+        0 10px 22px -6px rgba(0, 0, 0, 0.5),
+        inset 2px 2px 4px rgba(141, 197, 242, 0.15),
+        inset -2px -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.clay-sticker-starburst {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 10px 22px -6px rgba(217, 119, 6, 0.24),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.95),
+        inset -2px -3px 6px rgba(217, 119, 6, 0.24);
+    color: #92400e;
+    user-select: none;
+}
+
+html.dark .clay-sticker-starburst {
+    background: linear-gradient(145deg, #4a3519 0%, #362510 100%);
+    border-color: rgba(253, 230, 138, 0.28);
+    box-shadow:
+        0 10px 22px -6px rgba(0, 0, 0, 0.52),
+        inset 2px 2px 4px rgba(253, 230, 138, 0.18),
+        inset -2px -3px 6px rgba(0, 0, 0, 0.45);
+    color: #fde68a;
+}
+
+/* 3D Keyframe Animations (GPU-only transform) */
+@keyframes clayFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(0.4deg);
+    }
+}
+
+@keyframes clayBob {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.015);
+    }
+}
+
+.animate-clay-float {
+    animation: clayFloat 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-clay-bob {
+    animation: clayBob 4s ease-in-out infinite;
+    will-change: transform;
+}
+
 .clay-card-static,
 .weisz-card {
     background-color: var(--surface-clay);
@@ -310,6 +469,18 @@ html.dark .clay-book:focus-visible {
     transition: border-color 0.3s ease, background-color 0.18s ease;
 }
 
+@media (max-width: 639px) {
+    .book,
+    .clay-book {
+        min-height: 220px;
+    }
+
+    .cover-front,
+    .clay-book-cover-front {
+        padding: 16px;
+    }
+}
+
 html.dark .cover-front,
 html.dark .clay-book-cover-front {
     background-color: var(--surface-clay);
@@ -446,10 +617,11 @@ html.dark .weisz-input:focus {
 }
 
 /* Tactile Clay Buttons */
+.clay-btn-primary,
 .weisz-btn-primary {
-    background-color: var(--sky-600);
+    background: linear-gradient(145deg, #3584c2 0%, var(--sky-600) 100%);
     color: #ffffff;
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: var(--radius-btn);
     box-shadow: var(--clay-btn-primary);
     min-height: 42px;
@@ -460,36 +632,72 @@ html.dark .weisz-input:focus {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 200ms var(--ease-clay), background-color 180ms ease, box-shadow 200ms ease, opacity 150ms ease;
+    transition: transform 220ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background 180ms ease, box-shadow 200ms ease, opacity 150ms ease;
     display: inline-flex;
 }
 
+.clay-btn-primary:hover,
 .weisz-btn-primary:hover {
-    background-color: var(--sky-700);
-    transform: translateY(-2px);
+    background: linear-gradient(145deg, #2b74ae 0%, var(--sky-700) 100%);
+    transform: translateY(-2px) scale(1.02);
 }
 
+.clay-btn-primary:active,
 .weisz-btn-primary:active {
     transform: translateY(1px) scale(0.98);
     box-shadow: var(--clay-press);
 }
 
+.clay-btn-primary:disabled,
 .weisz-btn-primary:disabled {
     opacity: 0.45;
     cursor: not-allowed;
     transform: none;
 }
 
+html.dark .clay-btn-primary,
 html.dark .weisz-btn-primary {
-    background-color: var(--sky-400);
+    background: linear-gradient(145deg, #9dd0f7 0%, var(--sky-400) 100%);
     color: #121821;
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
 }
 
+html.dark .clay-btn-primary:hover,
 html.dark .weisz-btn-primary:hover {
-    background-color: var(--sky-300);
+    background: linear-gradient(145deg, #b3dbf9 0%, var(--sky-300) 100%);
 }
 
+.clay-btn-dark {
+    background: linear-gradient(145deg, #24364a 0%, #182433 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-btn);
+    box-shadow:
+        0 10px 20px -4px rgba(24, 36, 51, 0.34),
+        inset 0 2px 3px rgba(255, 255, 255, 0.2),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    min-height: 42px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 220ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 200ms ease, opacity 150ms ease;
+    display: inline-flex;
+}
+
+.clay-btn-dark:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.clay-btn-dark:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: var(--clay-press);
+}
+
+.clay-btn-secondary,
 .weisz-btn-secondary {
     background-color: var(--surface-clay);
     color: var(--text-primary);
@@ -504,17 +712,19 @@ html.dark .weisz-btn-primary:hover {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 200ms var(--ease-clay), background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease;
+    transition: transform 220ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease;
     display: inline-flex;
 }
 
+.clay-btn-secondary:hover,
 .weisz-btn-secondary:hover {
     background-color: var(--surface-clay-hover);
     border-color: var(--sky-500);
     box-shadow: var(--clay-lift);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.02);
 }
 
+.clay-btn-secondary:active,
 .weisz-btn-secondary:active {
     transform: translateY(1px) scale(0.98);
     box-shadow: var(--clay-press);
@@ -842,10 +1052,14 @@ html.dark {
         scroll-behavior: auto !important;
     }
 
+    .clay-card,
+    .clay-card:hover,
     .clay-card-interactive,
     .clay-card-interactive:hover,
     .clay-card-interactive:focus-visible,
     .clay-card-interactive:active,
+    .animate-clay-float,
+    .animate-clay-bob,
     .book,
     .clay-book,
     .book:hover,
@@ -868,6 +1082,12 @@ html.dark {
     .alur-step-item:hover .alur-icon-mask,
     .alur-step-circle,
     .alur-step-item:hover .alur-step-circle,
+    .clay-btn-primary:hover,
+    .clay-btn-primary:active,
+    .clay-btn-dark:hover,
+    .clay-btn-dark:active,
+    .clay-btn-secondary:hover,
+    .clay-btn-secondary:active,
     .weisz-btn-primary:hover,
     .weisz-btn-primary:active,
     .weisz-btn-secondary:hover,
@@ -875,5 +1095,6 @@ html.dark {
     .weisz-chip:hover,
     .weisz-chip:active {
         transform: none !important;
+        animation: none !important;
     }
 }

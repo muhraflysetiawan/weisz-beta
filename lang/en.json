@@ -518,5 +518,17 @@
     "Weisz tidak menjual konsultasi atau memungut biaya. Kami menyediakan informasi kontak psikolog & psikiater terverifikasi yang dapat kamu hubungi secara mandiri jika sistem pakar mendeteksi kebutuhan dukungan profesional.": "Weisz does not sell consultations or charge fees. We provide verified psychologist & psychiatrist contacts you can reach independently if the expert system detects professional support needs.",
     "Weisz tidak menyediakan sistem booking langsung, obrolan privat dengan profesional di aplikasi, maupun pembayaran. Data di bawah ini disediakan resmi sebagai rujukan kontak untuk kamu hubungi secara langsung di luar platform Weisz.": "Weisz does not provide direct booking systems, private in-app chats with professionals, or payments. The data below is officially provided as referral contact details for you to reach out directly outside the Weisz platform.",
     "Weisz — Teman Refleksi & Pemahaman Emosi": "Weisz — Emotional Clarity & Reflection Companion",
-    "Wilayah / Kota Layanan": "Service Region / City"
+    "Wilayah / Kota Layanan": "Service Region / City",
+    "Nomor HP": "Phone Number",
+    "Alamat Lengkap (Indonesia)": "Full Address (Indonesia)",
+    "Provinsi": "Province",
+    "Kota / Kabupaten": "City / Regency",
+    "Desa / Kelurahan": "Village / Sub-district",
+    "-- Pilih Provinsi --": "-- Select Province --",
+    "-- Pilih Kota / Kabupaten --": "-- Select City / Regency --",
+    "-- Pilih Desa / Kelurahan --": "-- Select Village / Sub-district --",
+    "Memuat kota/kabupaten...": "Loading cities/regencies...",
+    "Memuat daftar desa...": "Loading villages...",
+    "Gagal memuat wilayah": "Failed to load regions",
+    "Alamat provinsi, kota/kabupaten, atau desa yang dipilih tidak valid.": "The selected province, city/regency, or village is invalid."
 }

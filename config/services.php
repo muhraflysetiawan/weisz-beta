@@ -37,10 +37,10 @@ return [
 
     'openrouter' => [
         'api_key' => env('OPENROUTER_API_KEY'),
-        'model' => env('OPENROUTER_MODEL', 'glm-5.3-flashx'),
-        'base_url' => env('OPENROUTER_BASE_URL', 'https://nevagate.anext.dev/v1'),
+        'model' => env('OPENROUTER_MODEL', 'glm-5.3-flash'),
+        'base_url' => env('OPENROUTER_BASE_URL', 'https://api.dattioai.com/v1'),
         'verify_ssl' => env('OPENROUTER_VERIFY_SSL', false),
-        'timeout' => (int) env('OPENROUTER_TIMEOUT', 8),
+        'timeout' => (int) env('OPENROUTER_TIMEOUT', 20),
     ],
 
 ];

@@ -29,8 +29,8 @@ class OpenRouterService
      */
     public function getCandidateModels(): array
     {
-        $primary = trim((string) config('services.openrouter.model', 'glm-5.3-flashx'));
-        $baseUrl = (string) config('services.openrouter.base_url', 'https://nevagate.anext.dev/v1');
+        $primary = trim((string) config('services.openrouter.model', 'glm-5.3-flash'));
+        $baseUrl = (string) config('services.openrouter.base_url', 'https://api.dattioai.com/v1');
 
         $normalized = preg_replace('/\s+/', ' ', $primary);
 
@@ -42,11 +42,11 @@ class OpenRouterService
             $candidates[] = $normalized;
         }
 
-        // If using custom router endpoint (e.g. 9router / Nevagate / custom proxy)
+        // If using custom router endpoint (e.g. DattioAI / custom OpenAI-compatible gateway)
         if (! str_contains($baseUrl, 'openrouter.ai')) {
             // High-speed verified models on this gateway
-            $candidates[] = 'glm-5.3-flashx';
             $candidates[] = 'glm-5.3-flash';
+            $candidates[] = 'deepseek-v4.1-flash';
             $candidates[] = 'deepseek-v4-flash';
 
             return array_values(array_slice(array_unique(array_filter($candidates)), 0, 3));
@@ -65,9 +65,9 @@ class OpenRouterService
     public function generateResponse(ChatSession $session, array $expertContext): array
     {
         $apiKey = trim((string) config('services.openrouter.api_key'));
-        $defaultModel = config('services.openrouter.model', 'glm-5.3-flashx');
-        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://nevagate.anext.dev/v1'), '/');
-        $timeout = (int) config('services.openrouter.timeout', 8);
+        $defaultModel = config('services.openrouter.model', 'glm-5.3-flash');
+        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://api.dattioai.com/v1'), '/');
+        $timeout = (int) config('services.openrouter.timeout', 20);
 
         $isOffTopicSignal = ! empty($expertContext['signals']['topic_shift_requested']) || ! empty($expertContext['signals']['is_off_topic']);
 
@@ -270,7 +270,7 @@ class OpenRouterService
     public function generateIdleSuggestion(ChatSession $session, array $expertContext): array
     {
         $apiKey = trim((string) config('services.openrouter.api_key'));
-        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://nevagate.anext.dev/v1'), '/');
+        $baseUrl = rtrim((string) config('services.openrouter.base_url', 'https://api.dattioai.com/v1'), '/');
 
         $topicName = $session->topic->name ?? 'topik ini';
         $fallbackReply = "Santai aja ya, kamu nggak perlu terburu-buru merespons. Terkait apa yang kita bahas tadi soal {$topicName}, pelan-pelan aja dipikirkan. Kira-kira dari hal tersebut, apa yang saat ini paling bikin kamu merasa berat atau ragu?";
